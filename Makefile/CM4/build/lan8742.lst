@@ -1,0 +1,2221 @@
+ARM GAS  /tmp/ccZeExFM.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.eabi_attribute 27, 1
+   3              		.eabi_attribute 28, 1
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 1
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"lan8742.c"
+  14              		.text
+  15              	.Ltext0:
+  16              		.cfi_sections	.debug_frame
+  17              		.section	.text.LAN8742_RegisterBusIO,"ax",%progbits
+  18              		.align	1
+  19              		.global	LAN8742_RegisterBusIO
+  20              		.arch armv7e-m
+  21              		.syntax unified
+  22              		.thumb
+  23              		.thumb_func
+  24              		.fpu fpv4-sp-d16
+  26              	LAN8742_RegisterBusIO:
+  27              	.LVL0:
+  28              	.LFB0:
+  29              		.file 1 "../../Drivers/BSP/Components/lan8742/lan8742.c"
+   1:../../Drivers/BSP/Components/lan8742/lan8742.c **** /**
+   2:../../Drivers/BSP/Components/lan8742/lan8742.c ****   ******************************************************************************
+   3:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @file    lan8742.c
+   4:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @author  MCD Application Team
+   5:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @brief   This file provides a set of functions needed to manage the LAN742
+   6:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *          PHY devices.
+   7:../../Drivers/BSP/Components/lan8742/lan8742.c ****   ******************************************************************************
+   8:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @attention
+   9:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *
+  10:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * Copyright (c) 2017 STMicroelectronics.
+  11:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * All rights reserved.
+  12:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *
+  13:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * This software is licensed under terms that can be found in the LICENSE file
+  14:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * in the root directory of this software component.
+  15:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * If no LICENSE file comes with this software, it is provided AS-IS.
+  16:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *
+  17:../../Drivers/BSP/Components/lan8742/lan8742.c ****   ******************************************************************************
+  18:../../Drivers/BSP/Components/lan8742/lan8742.c ****   */
+  19:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+  20:../../Drivers/BSP/Components/lan8742/lan8742.c **** /* Includes ------------------------------------------------------------------*/
+  21:../../Drivers/BSP/Components/lan8742/lan8742.c **** #include "lan8742.h"
+  22:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+  23:../../Drivers/BSP/Components/lan8742/lan8742.c **** /** @addtogroup BSP
+  24:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @{
+  25:../../Drivers/BSP/Components/lan8742/lan8742.c ****   */
+  26:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+  27:../../Drivers/BSP/Components/lan8742/lan8742.c **** /** @addtogroup Component
+  28:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @{
+  29:../../Drivers/BSP/Components/lan8742/lan8742.c ****   */
+ARM GAS  /tmp/ccZeExFM.s 			page 2
+
+
+  30:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+  31:../../Drivers/BSP/Components/lan8742/lan8742.c **** /** @defgroup LAN8742 LAN8742
+  32:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @{
+  33:../../Drivers/BSP/Components/lan8742/lan8742.c ****   */
+  34:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+  35:../../Drivers/BSP/Components/lan8742/lan8742.c **** /* Private typedef -----------------------------------------------------------*/
+  36:../../Drivers/BSP/Components/lan8742/lan8742.c **** /* Private define ------------------------------------------------------------*/
+  37:../../Drivers/BSP/Components/lan8742/lan8742.c **** /** @defgroup LAN8742_Private_Defines LAN8742 Private Defines
+  38:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @{
+  39:../../Drivers/BSP/Components/lan8742/lan8742.c ****   */
+  40:../../Drivers/BSP/Components/lan8742/lan8742.c **** #define LAN8742_MAX_DEV_ADDR   ((uint32_t)31U)
+  41:../../Drivers/BSP/Components/lan8742/lan8742.c **** /**
+  42:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @}
+  43:../../Drivers/BSP/Components/lan8742/lan8742.c ****   */
+  44:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+  45:../../Drivers/BSP/Components/lan8742/lan8742.c **** /* Private macro -------------------------------------------------------------*/
+  46:../../Drivers/BSP/Components/lan8742/lan8742.c **** /* Private variables ---------------------------------------------------------*/
+  47:../../Drivers/BSP/Components/lan8742/lan8742.c **** /* Private function prototypes -----------------------------------------------*/
+  48:../../Drivers/BSP/Components/lan8742/lan8742.c **** /* Private functions ---------------------------------------------------------*/
+  49:../../Drivers/BSP/Components/lan8742/lan8742.c **** /** @defgroup LAN8742_Private_Functions LAN8742 Private Functions
+  50:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @{
+  51:../../Drivers/BSP/Components/lan8742/lan8742.c ****   */
+  52:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+  53:../../Drivers/BSP/Components/lan8742/lan8742.c **** /**
+  54:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @brief  Register IO functions to component object
+  55:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @param  pObj: device object  of LAN8742_Object_t.
+  56:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @param  ioctx: holds device IO functions.
+  57:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @retval LAN8742_STATUS_OK  if OK
+  58:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_STATUS_ERROR if missing mandatory function
+  59:../../Drivers/BSP/Components/lan8742/lan8742.c ****   */
+  60:../../Drivers/BSP/Components/lan8742/lan8742.c **** int32_t  LAN8742_RegisterBusIO(lan8742_Object_t *pObj, lan8742_IOCtx_t *ioctx)
+  61:../../Drivers/BSP/Components/lan8742/lan8742.c **** {
+  30              		.loc 1 61 1 view -0
+  31              		.cfi_startproc
+  32              		@ args = 0, pretend = 0, frame = 0
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  34              		@ link register save eliminated.
+  62:../../Drivers/BSP/Components/lan8742/lan8742.c ****   if(!pObj || !ioctx->ReadReg || !ioctx->WriteReg || !ioctx->GetTick)
+  35              		.loc 1 62 3 view .LVU1
+  36              		.loc 1 62 5 is_stmt 0 view .LVU2
+  37 0000 88B1     		cbz	r0, .L3
+  38              		.loc 1 62 21 discriminator 1 view .LVU3
+  39 0002 CA68     		ldr	r2, [r1, #12]
+  40              		.loc 1 62 12 discriminator 1 view .LVU4
+  41 0004 92B1     		cbz	r2, .L4
+  42              		.loc 1 62 40 discriminator 2 view .LVU5
+  43 0006 8A68     		ldr	r2, [r1, #8]
+  44              		.loc 1 62 31 discriminator 2 view .LVU6
+  45 0008 9AB1     		cbz	r2, .L5
+  46              		.loc 1 62 60 discriminator 3 view .LVU7
+  47 000a 0A69     		ldr	r2, [r1, #16]
+  48              		.loc 1 62 51 discriminator 3 view .LVU8
+  49 000c A2B1     		cbz	r2, .L6
+  63:../../Drivers/BSP/Components/lan8742/lan8742.c ****   {
+  64:../../Drivers/BSP/Components/lan8742/lan8742.c ****     return LAN8742_STATUS_ERROR;
+  65:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+  66:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ARM GAS  /tmp/ccZeExFM.s 			page 3
+
+
+  67:../../Drivers/BSP/Components/lan8742/lan8742.c ****   pObj->IO.Init = ioctx->Init;
+  50              		.loc 1 67 3 is_stmt 1 view .LVU9
+  51              		.loc 1 67 24 is_stmt 0 view .LVU10
+  52 000e 0A68     		ldr	r2, [r1]
+  53              		.loc 1 67 17 view .LVU11
+  54 0010 8260     		str	r2, [r0, #8]
+  68:../../Drivers/BSP/Components/lan8742/lan8742.c ****   pObj->IO.DeInit = ioctx->DeInit;
+  55              		.loc 1 68 3 is_stmt 1 view .LVU12
+  56              		.loc 1 68 26 is_stmt 0 view .LVU13
+  57 0012 4A68     		ldr	r2, [r1, #4]
+  58              		.loc 1 68 19 view .LVU14
+  59 0014 C260     		str	r2, [r0, #12]
+  69:../../Drivers/BSP/Components/lan8742/lan8742.c ****   pObj->IO.ReadReg = ioctx->ReadReg;
+  60              		.loc 1 69 3 is_stmt 1 view .LVU15
+  61              		.loc 1 69 27 is_stmt 0 view .LVU16
+  62 0016 CA68     		ldr	r2, [r1, #12]
+  63              		.loc 1 69 20 view .LVU17
+  64 0018 4261     		str	r2, [r0, #20]
+  70:../../Drivers/BSP/Components/lan8742/lan8742.c ****   pObj->IO.WriteReg = ioctx->WriteReg;
+  65              		.loc 1 70 3 is_stmt 1 view .LVU18
+  66              		.loc 1 70 28 is_stmt 0 view .LVU19
+  67 001a 8A68     		ldr	r2, [r1, #8]
+  68              		.loc 1 70 21 view .LVU20
+  69 001c 0261     		str	r2, [r0, #16]
+  71:../../Drivers/BSP/Components/lan8742/lan8742.c ****   pObj->IO.GetTick = ioctx->GetTick;
+  70              		.loc 1 71 3 is_stmt 1 view .LVU21
+  71              		.loc 1 71 27 is_stmt 0 view .LVU22
+  72 001e 0A69     		ldr	r2, [r1, #16]
+  73              		.loc 1 71 20 view .LVU23
+  74 0020 8261     		str	r2, [r0, #24]
+  72:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+  73:../../Drivers/BSP/Components/lan8742/lan8742.c ****   return LAN8742_STATUS_OK;
+  75              		.loc 1 73 3 is_stmt 1 view .LVU24
+  76              		.loc 1 73 10 is_stmt 0 view .LVU25
+  77 0022 0020     		movs	r0, #0
+  78              	.LVL1:
+  79              		.loc 1 73 10 view .LVU26
+  80 0024 7047     		bx	lr
+  81              	.LVL2:
+  82              	.L3:
+  64:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+  83              		.loc 1 64 12 view .LVU27
+  84 0026 4FF0FF30 		mov	r0, #-1
+  85              	.LVL3:
+  64:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+  86              		.loc 1 64 12 view .LVU28
+  87 002a 7047     		bx	lr
+  88              	.LVL4:
+  89              	.L4:
+  64:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+  90              		.loc 1 64 12 view .LVU29
+  91 002c 4FF0FF30 		mov	r0, #-1
+  92              	.LVL5:
+  64:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+  93              		.loc 1 64 12 view .LVU30
+  94 0030 7047     		bx	lr
+  95              	.LVL6:
+ARM GAS  /tmp/ccZeExFM.s 			page 4
+
+
+  96              	.L5:
+  64:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+  97              		.loc 1 64 12 view .LVU31
+  98 0032 4FF0FF30 		mov	r0, #-1
+  99              	.LVL7:
+  64:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 100              		.loc 1 64 12 view .LVU32
+ 101 0036 7047     		bx	lr
+ 102              	.LVL8:
+ 103              	.L6:
+  64:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 104              		.loc 1 64 12 view .LVU33
+ 105 0038 4FF0FF30 		mov	r0, #-1
+ 106              	.LVL9:
+  74:../../Drivers/BSP/Components/lan8742/lan8742.c **** }
+ 107              		.loc 1 74 1 view .LVU34
+ 108 003c 7047     		bx	lr
+ 109              		.cfi_endproc
+ 110              	.LFE0:
+ 112              		.section	.text.LAN8742_Init,"ax",%progbits
+ 113              		.align	1
+ 114              		.global	LAN8742_Init
+ 115              		.syntax unified
+ 116              		.thumb
+ 117              		.thumb_func
+ 118              		.fpu fpv4-sp-d16
+ 120              	LAN8742_Init:
+ 121              	.LVL10:
+ 122              	.LFB1:
+  75:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+  76:../../Drivers/BSP/Components/lan8742/lan8742.c **** /**
+  77:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @brief  Initialize the lan8742 and configure the needed hardware resources
+  78:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @param  pObj: device object LAN8742_Object_t.
+  79:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @retval LAN8742_STATUS_OK  if OK
+  80:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_STATUS_ADDRESS_ERROR if cannot find device address
+  81:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_STATUS_READ_ERROR if cannot read register
+  82:../../Drivers/BSP/Components/lan8742/lan8742.c ****   */
+  83:../../Drivers/BSP/Components/lan8742/lan8742.c ****  int32_t LAN8742_Init(lan8742_Object_t *pObj)
+  84:../../Drivers/BSP/Components/lan8742/lan8742.c ****  {
+ 123              		.loc 1 84 2 is_stmt 1 view -0
+ 124              		.cfi_startproc
+ 125              		@ args = 0, pretend = 0, frame = 8
+ 126              		@ frame_needed = 0, uses_anonymous_args = 0
+ 127              		.loc 1 84 2 is_stmt 0 view .LVU36
+ 128 0000 70B5     		push	{r4, r5, r6, lr}
+ 129              	.LCFI0:
+ 130              		.cfi_def_cfa_offset 16
+ 131              		.cfi_offset 4, -16
+ 132              		.cfi_offset 5, -12
+ 133              		.cfi_offset 6, -8
+ 134              		.cfi_offset 14, -4
+ 135 0002 82B0     		sub	sp, sp, #8
+ 136              	.LCFI1:
+ 137              		.cfi_def_cfa_offset 24
+  85:../../Drivers/BSP/Components/lan8742/lan8742.c ****    uint32_t regvalue = 0, addr = 0;
+ 138              		.loc 1 85 4 is_stmt 1 view .LVU37
+ 139              		.loc 1 85 13 is_stmt 0 view .LVU38
+ARM GAS  /tmp/ccZeExFM.s 			page 5
+
+
+ 140 0004 0023     		movs	r3, #0
+ 141 0006 0193     		str	r3, [sp, #4]
+ 142              	.LVL11:
+  86:../../Drivers/BSP/Components/lan8742/lan8742.c ****    int32_t status = LAN8742_STATUS_OK;
+ 143              		.loc 1 86 4 is_stmt 1 view .LVU39
+  87:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+  88:../../Drivers/BSP/Components/lan8742/lan8742.c ****    if(pObj->Is_Initialized == 0)
+ 144              		.loc 1 88 4 view .LVU40
+ 145              		.loc 1 88 11 is_stmt 0 view .LVU41
+ 146 0008 4468     		ldr	r4, [r0, #4]
+ 147              		.loc 1 88 6 view .LVU42
+ 148 000a 0CBB     		cbnz	r4, .L14
+ 149 000c 0546     		mov	r5, r0
+  89:../../Drivers/BSP/Components/lan8742/lan8742.c ****    {
+  90:../../Drivers/BSP/Components/lan8742/lan8742.c ****      if(pObj->IO.Init != 0)
+ 150              		.loc 1 90 6 is_stmt 1 view .LVU43
+ 151              		.loc 1 90 17 is_stmt 0 view .LVU44
+ 152 000e 8368     		ldr	r3, [r0, #8]
+ 153              		.loc 1 90 8 view .LVU45
+ 154 0010 03B1     		cbz	r3, .L9
+  91:../../Drivers/BSP/Components/lan8742/lan8742.c ****      {
+  92:../../Drivers/BSP/Components/lan8742/lan8742.c ****        /* GPIO and Clocks initialization */
+  93:../../Drivers/BSP/Components/lan8742/lan8742.c ****        pObj->IO.Init();
+ 155              		.loc 1 93 8 is_stmt 1 view .LVU46
+ 156 0012 9847     		blx	r3
+ 157              	.LVL12:
+ 158              	.L9:
+  94:../../Drivers/BSP/Components/lan8742/lan8742.c ****      }
+  95:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+  96:../../Drivers/BSP/Components/lan8742/lan8742.c ****      /* for later check */
+  97:../../Drivers/BSP/Components/lan8742/lan8742.c ****      pObj->DevAddr = LAN8742_MAX_DEV_ADDR + 1;
+ 159              		.loc 1 97 6 view .LVU47
+ 160              		.loc 1 97 20 is_stmt 0 view .LVU48
+ 161 0014 2023     		movs	r3, #32
+ 162 0016 2B60     		str	r3, [r5]
+  98:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+  99:../../Drivers/BSP/Components/lan8742/lan8742.c ****      /* Get the device address from special mode register */
+ 100:../../Drivers/BSP/Components/lan8742/lan8742.c ****      for(addr = 0; addr <= LAN8742_MAX_DEV_ADDR; addr ++)
+ 163              		.loc 1 100 6 is_stmt 1 view .LVU49
+  86:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 164              		.loc 1 86 12 is_stmt 0 view .LVU50
+ 165 0018 0026     		movs	r6, #0
+ 166              		.loc 1 100 6 view .LVU51
+ 167 001a 02E0     		b	.L10
+ 168              	.LVL13:
+ 169              	.L15:
+ 101:../../Drivers/BSP/Components/lan8742/lan8742.c ****      {
+ 102:../../Drivers/BSP/Components/lan8742/lan8742.c ****        if(pObj->IO.ReadReg(addr, LAN8742_SMR, &regvalue) < 0)
+ 103:../../Drivers/BSP/Components/lan8742/lan8742.c ****        {
+ 104:../../Drivers/BSP/Components/lan8742/lan8742.c ****          status = LAN8742_STATUS_READ_ERROR;
+ 170              		.loc 1 104 17 view .LVU52
+ 171 001c 6FF00406 		mvn	r6, #4
+ 172              	.LVL14:
+ 173              	.L11:
+ 100:../../Drivers/BSP/Components/lan8742/lan8742.c ****      {
+ 174              		.loc 1 100 50 is_stmt 1 discriminator 2 view .LVU53
+ 100:../../Drivers/BSP/Components/lan8742/lan8742.c ****      {
+ARM GAS  /tmp/ccZeExFM.s 			page 6
+
+
+ 175              		.loc 1 100 55 is_stmt 0 discriminator 2 view .LVU54
+ 176 0020 0134     		adds	r4, r4, #1
+ 177              	.LVL15:
+ 178              	.L10:
+ 100:../../Drivers/BSP/Components/lan8742/lan8742.c ****      {
+ 179              		.loc 1 100 20 is_stmt 1 discriminator 1 view .LVU55
+ 100:../../Drivers/BSP/Components/lan8742/lan8742.c ****      {
+ 180              		.loc 1 100 6 is_stmt 0 discriminator 1 view .LVU56
+ 181 0022 1F2C     		cmp	r4, #31
+ 182 0024 0DD8     		bhi	.L12
+ 102:../../Drivers/BSP/Components/lan8742/lan8742.c ****        {
+ 183              		.loc 1 102 8 is_stmt 1 view .LVU57
+ 102:../../Drivers/BSP/Components/lan8742/lan8742.c ****        {
+ 184              		.loc 1 102 19 is_stmt 0 view .LVU58
+ 185 0026 6B69     		ldr	r3, [r5, #20]
+ 102:../../Drivers/BSP/Components/lan8742/lan8742.c ****        {
+ 186              		.loc 1 102 11 view .LVU59
+ 187 0028 01AA     		add	r2, sp, #4
+ 188 002a 1221     		movs	r1, #18
+ 189 002c 2046     		mov	r0, r4
+ 190 002e 9847     		blx	r3
+ 191              	.LVL16:
+ 102:../../Drivers/BSP/Components/lan8742/lan8742.c ****        {
+ 192              		.loc 1 102 10 view .LVU60
+ 193 0030 0028     		cmp	r0, #0
+ 194 0032 F3DB     		blt	.L15
+ 105:../../Drivers/BSP/Components/lan8742/lan8742.c ****          /* Can't read from this device address
+ 106:../../Drivers/BSP/Components/lan8742/lan8742.c ****             continue with next address */
+ 107:../../Drivers/BSP/Components/lan8742/lan8742.c ****          continue;
+ 108:../../Drivers/BSP/Components/lan8742/lan8742.c ****        }
+ 109:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 110:../../Drivers/BSP/Components/lan8742/lan8742.c ****        if((regvalue & LAN8742_SMR_PHY_ADDR) == addr)
+ 195              		.loc 1 110 8 is_stmt 1 view .LVU61
+ 196              		.loc 1 110 21 is_stmt 0 view .LVU62
+ 197 0034 019B     		ldr	r3, [sp, #4]
+ 198 0036 03F01F03 		and	r3, r3, #31
+ 199              		.loc 1 110 10 view .LVU63
+ 200 003a A342     		cmp	r3, r4
+ 201 003c F0D1     		bne	.L11
+ 111:../../Drivers/BSP/Components/lan8742/lan8742.c ****        {
+ 112:../../Drivers/BSP/Components/lan8742/lan8742.c ****          pObj->DevAddr = addr;
+ 202              		.loc 1 112 10 is_stmt 1 view .LVU64
+ 203              		.loc 1 112 24 is_stmt 0 view .LVU65
+ 204 003e 2C60     		str	r4, [r5]
+ 113:../../Drivers/BSP/Components/lan8742/lan8742.c ****          status = LAN8742_STATUS_OK;
+ 205              		.loc 1 113 10 is_stmt 1 view .LVU66
+ 206              	.LVL17:
+ 114:../../Drivers/BSP/Components/lan8742/lan8742.c ****          break;
+ 207              		.loc 1 114 10 view .LVU67
+ 113:../../Drivers/BSP/Components/lan8742/lan8742.c ****          status = LAN8742_STATUS_OK;
+ 208              		.loc 1 113 17 is_stmt 0 view .LVU68
+ 209 0040 0026     		movs	r6, #0
+ 210              	.LVL18:
+ 211              	.L12:
+ 115:../../Drivers/BSP/Components/lan8742/lan8742.c ****        }
+ 116:../../Drivers/BSP/Components/lan8742/lan8742.c ****      }
+ 117:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ARM GAS  /tmp/ccZeExFM.s 			page 7
+
+
+ 118:../../Drivers/BSP/Components/lan8742/lan8742.c ****      if(pObj->DevAddr > LAN8742_MAX_DEV_ADDR)
+ 212              		.loc 1 118 6 is_stmt 1 view .LVU69
+ 213              		.loc 1 118 13 is_stmt 0 view .LVU70
+ 214 0042 2B68     		ldr	r3, [r5]
+ 215              		.loc 1 118 8 view .LVU71
+ 216 0044 1F2B     		cmp	r3, #31
+ 217 0046 07D8     		bhi	.L16
+ 119:../../Drivers/BSP/Components/lan8742/lan8742.c ****      {
+ 120:../../Drivers/BSP/Components/lan8742/lan8742.c ****        status = LAN8742_STATUS_ADDRESS_ERROR;
+ 121:../../Drivers/BSP/Components/lan8742/lan8742.c ****      }
+ 122:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 123:../../Drivers/BSP/Components/lan8742/lan8742.c ****      /* if device address is matched */
+ 124:../../Drivers/BSP/Components/lan8742/lan8742.c ****      if(status == LAN8742_STATUS_OK)
+ 218              		.loc 1 124 6 is_stmt 1 view .LVU72
+ 219              		.loc 1 124 8 is_stmt 0 view .LVU73
+ 220 0048 1EB9     		cbnz	r6, .L7
+ 125:../../Drivers/BSP/Components/lan8742/lan8742.c ****      {
+ 126:../../Drivers/BSP/Components/lan8742/lan8742.c ****        pObj->Is_Initialized = 1;
+ 221              		.loc 1 126 8 is_stmt 1 view .LVU74
+ 222              		.loc 1 126 29 is_stmt 0 view .LVU75
+ 223 004a 0123     		movs	r3, #1
+ 224 004c 6B60     		str	r3, [r5, #4]
+ 225 004e 00E0     		b	.L7
+ 226              	.LVL19:
+ 227              	.L14:
+  86:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 228              		.loc 1 86 12 view .LVU76
+ 229 0050 0026     		movs	r6, #0
+ 230              	.LVL20:
+ 231              	.L7:
+ 127:../../Drivers/BSP/Components/lan8742/lan8742.c ****      }
+ 128:../../Drivers/BSP/Components/lan8742/lan8742.c ****    }
+ 129:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 130:../../Drivers/BSP/Components/lan8742/lan8742.c ****    return status;
+ 131:../../Drivers/BSP/Components/lan8742/lan8742.c ****  }
+ 232              		.loc 1 131 2 view .LVU77
+ 233 0052 3046     		mov	r0, r6
+ 234 0054 02B0     		add	sp, sp, #8
+ 235              	.LCFI2:
+ 236              		.cfi_remember_state
+ 237              		.cfi_def_cfa_offset 16
+ 238              		@ sp needed
+ 239 0056 70BD     		pop	{r4, r5, r6, pc}
+ 240              	.LVL21:
+ 241              	.L16:
+ 242              	.LCFI3:
+ 243              		.cfi_restore_state
+ 120:../../Drivers/BSP/Components/lan8742/lan8742.c ****      }
+ 244              		.loc 1 120 15 view .LVU78
+ 245 0058 6FF00206 		mvn	r6, #2
+ 246              	.LVL22:
+ 130:../../Drivers/BSP/Components/lan8742/lan8742.c ****  }
+ 247              		.loc 1 130 4 is_stmt 1 view .LVU79
+ 130:../../Drivers/BSP/Components/lan8742/lan8742.c ****  }
+ 248              		.loc 1 130 11 is_stmt 0 view .LVU80
+ 249 005c F9E7     		b	.L7
+ 250              		.cfi_endproc
+ARM GAS  /tmp/ccZeExFM.s 			page 8
+
+
+ 251              	.LFE1:
+ 253              		.section	.text.LAN8742_DeInit,"ax",%progbits
+ 254              		.align	1
+ 255              		.global	LAN8742_DeInit
+ 256              		.syntax unified
+ 257              		.thumb
+ 258              		.thumb_func
+ 259              		.fpu fpv4-sp-d16
+ 261              	LAN8742_DeInit:
+ 262              	.LVL23:
+ 263              	.LFB2:
+ 132:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 133:../../Drivers/BSP/Components/lan8742/lan8742.c **** /**
+ 134:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @brief  De-Initialize the lan8742 and it's hardware resources
+ 135:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @param  pObj: device object LAN8742_Object_t.
+ 136:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @retval None
+ 137:../../Drivers/BSP/Components/lan8742/lan8742.c ****   */
+ 138:../../Drivers/BSP/Components/lan8742/lan8742.c **** int32_t LAN8742_DeInit(lan8742_Object_t *pObj)
+ 139:../../Drivers/BSP/Components/lan8742/lan8742.c **** {
+ 264              		.loc 1 139 1 is_stmt 1 view -0
+ 265              		.cfi_startproc
+ 266              		@ args = 0, pretend = 0, frame = 0
+ 267              		@ frame_needed = 0, uses_anonymous_args = 0
+ 140:../../Drivers/BSP/Components/lan8742/lan8742.c ****   if(pObj->Is_Initialized)
+ 268              		.loc 1 140 3 view .LVU82
+ 269              		.loc 1 140 10 is_stmt 0 view .LVU83
+ 270 0000 4368     		ldr	r3, [r0, #4]
+ 271              		.loc 1 140 5 view .LVU84
+ 272 0002 4BB1     		cbz	r3, .L21
+ 139:../../Drivers/BSP/Components/lan8742/lan8742.c ****   if(pObj->Is_Initialized)
+ 273              		.loc 1 139 1 view .LVU85
+ 274 0004 10B5     		push	{r4, lr}
+ 275              	.LCFI4:
+ 276              		.cfi_def_cfa_offset 8
+ 277              		.cfi_offset 4, -8
+ 278              		.cfi_offset 14, -4
+ 279 0006 0446     		mov	r4, r0
+ 141:../../Drivers/BSP/Components/lan8742/lan8742.c ****   {
+ 142:../../Drivers/BSP/Components/lan8742/lan8742.c ****     if(pObj->IO.DeInit != 0)
+ 280              		.loc 1 142 5 is_stmt 1 view .LVU86
+ 281              		.loc 1 142 16 is_stmt 0 view .LVU87
+ 282 0008 C368     		ldr	r3, [r0, #12]
+ 283              		.loc 1 142 7 view .LVU88
+ 284 000a 13B1     		cbz	r3, .L20
+ 143:../../Drivers/BSP/Components/lan8742/lan8742.c ****     {
+ 144:../../Drivers/BSP/Components/lan8742/lan8742.c ****       if(pObj->IO.DeInit() < 0)
+ 285              		.loc 1 144 7 is_stmt 1 view .LVU89
+ 286              		.loc 1 144 10 is_stmt 0 view .LVU90
+ 287 000c 9847     		blx	r3
+ 288              	.LVL24:
+ 289              		.loc 1 144 9 view .LVU91
+ 290 000e 0028     		cmp	r0, #0
+ 291 0010 04DB     		blt	.L22
+ 292              	.L20:
+ 145:../../Drivers/BSP/Components/lan8742/lan8742.c ****       {
+ 146:../../Drivers/BSP/Components/lan8742/lan8742.c ****         return LAN8742_STATUS_ERROR;
+ 147:../../Drivers/BSP/Components/lan8742/lan8742.c ****       }
+ARM GAS  /tmp/ccZeExFM.s 			page 9
+
+
+ 148:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 149:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 150:../../Drivers/BSP/Components/lan8742/lan8742.c ****     pObj->Is_Initialized = 0;
+ 293              		.loc 1 150 5 is_stmt 1 view .LVU92
+ 294              		.loc 1 150 26 is_stmt 0 view .LVU93
+ 295 0012 0020     		movs	r0, #0
+ 296 0014 6060     		str	r0, [r4, #4]
+ 297              	.L18:
+ 151:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 152:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 153:../../Drivers/BSP/Components/lan8742/lan8742.c ****   return LAN8742_STATUS_OK;
+ 154:../../Drivers/BSP/Components/lan8742/lan8742.c **** }
+ 298              		.loc 1 154 1 view .LVU94
+ 299 0016 10BD     		pop	{r4, pc}
+ 300              	.LVL25:
+ 301              	.L21:
+ 302              	.LCFI5:
+ 303              		.cfi_def_cfa_offset 0
+ 304              		.cfi_restore 4
+ 305              		.cfi_restore 14
+ 153:../../Drivers/BSP/Components/lan8742/lan8742.c **** }
+ 306              		.loc 1 153 10 view .LVU95
+ 307 0018 0020     		movs	r0, #0
+ 308              	.LVL26:
+ 309              		.loc 1 154 1 view .LVU96
+ 310 001a 7047     		bx	lr
+ 311              	.LVL27:
+ 312              	.L22:
+ 313              	.LCFI6:
+ 314              		.cfi_def_cfa_offset 8
+ 315              		.cfi_offset 4, -8
+ 316              		.cfi_offset 14, -4
+ 146:../../Drivers/BSP/Components/lan8742/lan8742.c ****       }
+ 317              		.loc 1 146 16 view .LVU97
+ 318 001c 4FF0FF30 		mov	r0, #-1
+ 319 0020 F9E7     		b	.L18
+ 320              		.cfi_endproc
+ 321              	.LFE2:
+ 323              		.section	.text.LAN8742_DisablePowerDownMode,"ax",%progbits
+ 324              		.align	1
+ 325              		.global	LAN8742_DisablePowerDownMode
+ 326              		.syntax unified
+ 327              		.thumb
+ 328              		.thumb_func
+ 329              		.fpu fpv4-sp-d16
+ 331              	LAN8742_DisablePowerDownMode:
+ 332              	.LVL28:
+ 333              	.LFB3:
+ 155:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 156:../../Drivers/BSP/Components/lan8742/lan8742.c **** /**
+ 157:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @brief  Disable the LAN8742 power down mode.
+ 158:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @param  pObj: device object LAN8742_Object_t.
+ 159:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @retval LAN8742_STATUS_OK  if OK
+ 160:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_STATUS_READ_ERROR if cannot read register
+ 161:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_STATUS_WRITE_ERROR if cannot write to register
+ 162:../../Drivers/BSP/Components/lan8742/lan8742.c ****   */
+ 163:../../Drivers/BSP/Components/lan8742/lan8742.c **** int32_t LAN8742_DisablePowerDownMode(lan8742_Object_t *pObj)
+ARM GAS  /tmp/ccZeExFM.s 			page 10
+
+
+ 164:../../Drivers/BSP/Components/lan8742/lan8742.c **** {
+ 334              		.loc 1 164 1 is_stmt 1 view -0
+ 335              		.cfi_startproc
+ 336              		@ args = 0, pretend = 0, frame = 8
+ 337              		@ frame_needed = 0, uses_anonymous_args = 0
+ 338              		.loc 1 164 1 is_stmt 0 view .LVU99
+ 339 0000 10B5     		push	{r4, lr}
+ 340              	.LCFI7:
+ 341              		.cfi_def_cfa_offset 8
+ 342              		.cfi_offset 4, -8
+ 343              		.cfi_offset 14, -4
+ 344 0002 82B0     		sub	sp, sp, #8
+ 345              	.LCFI8:
+ 346              		.cfi_def_cfa_offset 16
+ 347 0004 0446     		mov	r4, r0
+ 165:../../Drivers/BSP/Components/lan8742/lan8742.c ****   uint32_t readval = 0;
+ 348              		.loc 1 165 3 is_stmt 1 view .LVU100
+ 349              		.loc 1 165 12 is_stmt 0 view .LVU101
+ 350 0006 0021     		movs	r1, #0
+ 351 0008 0191     		str	r1, [sp, #4]
+ 166:../../Drivers/BSP/Components/lan8742/lan8742.c ****   int32_t status = LAN8742_STATUS_OK;
+ 352              		.loc 1 166 3 is_stmt 1 view .LVU102
+ 353              	.LVL29:
+ 167:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 168:../../Drivers/BSP/Components/lan8742/lan8742.c ****   if(pObj->IO.ReadReg(pObj->DevAddr, LAN8742_BCR, &readval) >= 0)
+ 354              		.loc 1 168 3 view .LVU103
+ 355              		.loc 1 168 14 is_stmt 0 view .LVU104
+ 356 000a 4369     		ldr	r3, [r0, #20]
+ 357              		.loc 1 168 6 view .LVU105
+ 358 000c 01AA     		add	r2, sp, #4
+ 359 000e 0068     		ldr	r0, [r0]
+ 360              	.LVL30:
+ 361              		.loc 1 168 6 view .LVU106
+ 362 0010 9847     		blx	r3
+ 363              	.LVL31:
+ 364              		.loc 1 168 5 view .LVU107
+ 365 0012 0028     		cmp	r0, #0
+ 366 0014 0CDB     		blt	.L29
+ 169:../../Drivers/BSP/Components/lan8742/lan8742.c ****   {
+ 170:../../Drivers/BSP/Components/lan8742/lan8742.c ****     readval &= ~LAN8742_BCR_POWER_DOWN;
+ 367              		.loc 1 170 5 is_stmt 1 view .LVU108
+ 368              		.loc 1 170 13 is_stmt 0 view .LVU109
+ 369 0016 019A     		ldr	r2, [sp, #4]
+ 370 0018 22F40062 		bic	r2, r2, #2048
+ 371 001c 0192     		str	r2, [sp, #4]
+ 171:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 172:../../Drivers/BSP/Components/lan8742/lan8742.c ****     /* Apply configuration */
+ 173:../../Drivers/BSP/Components/lan8742/lan8742.c ****     if(pObj->IO.WriteReg(pObj->DevAddr, LAN8742_BCR, readval) < 0)
+ 372              		.loc 1 173 5 is_stmt 1 view .LVU110
+ 373              		.loc 1 173 16 is_stmt 0 view .LVU111
+ 374 001e 2369     		ldr	r3, [r4, #16]
+ 375              		.loc 1 173 8 view .LVU112
+ 376 0020 0021     		movs	r1, #0
+ 377 0022 2068     		ldr	r0, [r4]
+ 378 0024 9847     		blx	r3
+ 379              	.LVL32:
+ 380              		.loc 1 173 7 view .LVU113
+ARM GAS  /tmp/ccZeExFM.s 			page 11
+
+
+ 381 0026 0028     		cmp	r0, #0
+ 382 0028 05DB     		blt	.L30
+ 166:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 383              		.loc 1 166 11 view .LVU114
+ 384 002a 0020     		movs	r0, #0
+ 385              	.LVL33:
+ 386              	.L27:
+ 174:../../Drivers/BSP/Components/lan8742/lan8742.c ****     {
+ 175:../../Drivers/BSP/Components/lan8742/lan8742.c ****       status =  LAN8742_STATUS_WRITE_ERROR;
+ 176:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 177:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 178:../../Drivers/BSP/Components/lan8742/lan8742.c ****   else
+ 179:../../Drivers/BSP/Components/lan8742/lan8742.c ****   {
+ 180:../../Drivers/BSP/Components/lan8742/lan8742.c ****     status = LAN8742_STATUS_READ_ERROR;
+ 181:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 182:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 183:../../Drivers/BSP/Components/lan8742/lan8742.c ****   return status;
+ 184:../../Drivers/BSP/Components/lan8742/lan8742.c **** }
+ 387              		.loc 1 184 1 view .LVU115
+ 388 002c 02B0     		add	sp, sp, #8
+ 389              	.LCFI9:
+ 390              		.cfi_remember_state
+ 391              		.cfi_def_cfa_offset 8
+ 392              		@ sp needed
+ 393 002e 10BD     		pop	{r4, pc}
+ 394              	.LVL34:
+ 395              	.L29:
+ 396              	.LCFI10:
+ 397              		.cfi_restore_state
+ 180:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 398              		.loc 1 180 12 view .LVU116
+ 399 0030 6FF00400 		mvn	r0, #4
+ 400 0034 FAE7     		b	.L27
+ 401              	.L30:
+ 175:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 402              		.loc 1 175 14 view .LVU117
+ 403 0036 6FF00300 		mvn	r0, #3
+ 404              	.LVL35:
+ 183:../../Drivers/BSP/Components/lan8742/lan8742.c **** }
+ 405              		.loc 1 183 3 is_stmt 1 view .LVU118
+ 183:../../Drivers/BSP/Components/lan8742/lan8742.c **** }
+ 406              		.loc 1 183 10 is_stmt 0 view .LVU119
+ 407 003a F7E7     		b	.L27
+ 408              		.cfi_endproc
+ 409              	.LFE3:
+ 411              		.section	.text.LAN8742_EnablePowerDownMode,"ax",%progbits
+ 412              		.align	1
+ 413              		.global	LAN8742_EnablePowerDownMode
+ 414              		.syntax unified
+ 415              		.thumb
+ 416              		.thumb_func
+ 417              		.fpu fpv4-sp-d16
+ 419              	LAN8742_EnablePowerDownMode:
+ 420              	.LVL36:
+ 421              	.LFB4:
+ 185:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 186:../../Drivers/BSP/Components/lan8742/lan8742.c **** /**
+ARM GAS  /tmp/ccZeExFM.s 			page 12
+
+
+ 187:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @brief  Enable the LAN8742 power down mode.
+ 188:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @param  pObj: device object LAN8742_Object_t.
+ 189:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @retval LAN8742_STATUS_OK  if OK
+ 190:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_STATUS_READ_ERROR if cannot read register
+ 191:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_STATUS_WRITE_ERROR if cannot write to register
+ 192:../../Drivers/BSP/Components/lan8742/lan8742.c ****   */
+ 193:../../Drivers/BSP/Components/lan8742/lan8742.c **** int32_t LAN8742_EnablePowerDownMode(lan8742_Object_t *pObj)
+ 194:../../Drivers/BSP/Components/lan8742/lan8742.c **** {
+ 422              		.loc 1 194 1 is_stmt 1 view -0
+ 423              		.cfi_startproc
+ 424              		@ args = 0, pretend = 0, frame = 8
+ 425              		@ frame_needed = 0, uses_anonymous_args = 0
+ 426              		.loc 1 194 1 is_stmt 0 view .LVU121
+ 427 0000 10B5     		push	{r4, lr}
+ 428              	.LCFI11:
+ 429              		.cfi_def_cfa_offset 8
+ 430              		.cfi_offset 4, -8
+ 431              		.cfi_offset 14, -4
+ 432 0002 82B0     		sub	sp, sp, #8
+ 433              	.LCFI12:
+ 434              		.cfi_def_cfa_offset 16
+ 435 0004 0446     		mov	r4, r0
+ 195:../../Drivers/BSP/Components/lan8742/lan8742.c ****   uint32_t readval = 0;
+ 436              		.loc 1 195 3 is_stmt 1 view .LVU122
+ 437              		.loc 1 195 12 is_stmt 0 view .LVU123
+ 438 0006 0021     		movs	r1, #0
+ 439 0008 0191     		str	r1, [sp, #4]
+ 196:../../Drivers/BSP/Components/lan8742/lan8742.c ****   int32_t status = LAN8742_STATUS_OK;
+ 440              		.loc 1 196 3 is_stmt 1 view .LVU124
+ 441              	.LVL37:
+ 197:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 198:../../Drivers/BSP/Components/lan8742/lan8742.c ****   if(pObj->IO.ReadReg(pObj->DevAddr, LAN8742_BCR, &readval) >= 0)
+ 442              		.loc 1 198 3 view .LVU125
+ 443              		.loc 1 198 14 is_stmt 0 view .LVU126
+ 444 000a 4369     		ldr	r3, [r0, #20]
+ 445              		.loc 1 198 6 view .LVU127
+ 446 000c 01AA     		add	r2, sp, #4
+ 447 000e 0068     		ldr	r0, [r0]
+ 448              	.LVL38:
+ 449              		.loc 1 198 6 view .LVU128
+ 450 0010 9847     		blx	r3
+ 451              	.LVL39:
+ 452              		.loc 1 198 5 view .LVU129
+ 453 0012 0028     		cmp	r0, #0
+ 454 0014 0CDB     		blt	.L34
+ 199:../../Drivers/BSP/Components/lan8742/lan8742.c ****   {
+ 200:../../Drivers/BSP/Components/lan8742/lan8742.c ****     readval |= LAN8742_BCR_POWER_DOWN;
+ 455              		.loc 1 200 5 is_stmt 1 view .LVU130
+ 456              		.loc 1 200 13 is_stmt 0 view .LVU131
+ 457 0016 019A     		ldr	r2, [sp, #4]
+ 458 0018 42F40062 		orr	r2, r2, #2048
+ 459 001c 0192     		str	r2, [sp, #4]
+ 201:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 202:../../Drivers/BSP/Components/lan8742/lan8742.c ****     /* Apply configuration */
+ 203:../../Drivers/BSP/Components/lan8742/lan8742.c ****     if(pObj->IO.WriteReg(pObj->DevAddr, LAN8742_BCR, readval) < 0)
+ 460              		.loc 1 203 5 is_stmt 1 view .LVU132
+ 461              		.loc 1 203 16 is_stmt 0 view .LVU133
+ARM GAS  /tmp/ccZeExFM.s 			page 13
+
+
+ 462 001e 2369     		ldr	r3, [r4, #16]
+ 463              		.loc 1 203 8 view .LVU134
+ 464 0020 0021     		movs	r1, #0
+ 465 0022 2068     		ldr	r0, [r4]
+ 466 0024 9847     		blx	r3
+ 467              	.LVL40:
+ 468              		.loc 1 203 7 view .LVU135
+ 469 0026 0028     		cmp	r0, #0
+ 470 0028 05DB     		blt	.L35
+ 196:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 471              		.loc 1 196 11 view .LVU136
+ 472 002a 0020     		movs	r0, #0
+ 473              	.LVL41:
+ 474              	.L32:
+ 204:../../Drivers/BSP/Components/lan8742/lan8742.c ****     {
+ 205:../../Drivers/BSP/Components/lan8742/lan8742.c ****       status =  LAN8742_STATUS_WRITE_ERROR;
+ 206:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 207:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 208:../../Drivers/BSP/Components/lan8742/lan8742.c ****   else
+ 209:../../Drivers/BSP/Components/lan8742/lan8742.c ****   {
+ 210:../../Drivers/BSP/Components/lan8742/lan8742.c ****     status = LAN8742_STATUS_READ_ERROR;
+ 211:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 212:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 213:../../Drivers/BSP/Components/lan8742/lan8742.c ****   return status;
+ 214:../../Drivers/BSP/Components/lan8742/lan8742.c **** }
+ 475              		.loc 1 214 1 view .LVU137
+ 476 002c 02B0     		add	sp, sp, #8
+ 477              	.LCFI13:
+ 478              		.cfi_remember_state
+ 479              		.cfi_def_cfa_offset 8
+ 480              		@ sp needed
+ 481 002e 10BD     		pop	{r4, pc}
+ 482              	.LVL42:
+ 483              	.L34:
+ 484              	.LCFI14:
+ 485              		.cfi_restore_state
+ 210:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 486              		.loc 1 210 12 view .LVU138
+ 487 0030 6FF00400 		mvn	r0, #4
+ 488 0034 FAE7     		b	.L32
+ 489              	.L35:
+ 205:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 490              		.loc 1 205 14 view .LVU139
+ 491 0036 6FF00300 		mvn	r0, #3
+ 492              	.LVL43:
+ 213:../../Drivers/BSP/Components/lan8742/lan8742.c **** }
+ 493              		.loc 1 213 3 is_stmt 1 view .LVU140
+ 213:../../Drivers/BSP/Components/lan8742/lan8742.c **** }
+ 494              		.loc 1 213 10 is_stmt 0 view .LVU141
+ 495 003a F7E7     		b	.L32
+ 496              		.cfi_endproc
+ 497              	.LFE4:
+ 499              		.section	.text.LAN8742_StartAutoNego,"ax",%progbits
+ 500              		.align	1
+ 501              		.global	LAN8742_StartAutoNego
+ 502              		.syntax unified
+ 503              		.thumb
+ARM GAS  /tmp/ccZeExFM.s 			page 14
+
+
+ 504              		.thumb_func
+ 505              		.fpu fpv4-sp-d16
+ 507              	LAN8742_StartAutoNego:
+ 508              	.LVL44:
+ 509              	.LFB5:
+ 215:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 216:../../Drivers/BSP/Components/lan8742/lan8742.c **** /**
+ 217:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @brief  Start the auto negotiation process.
+ 218:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @param  pObj: device object LAN8742_Object_t.
+ 219:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @retval LAN8742_STATUS_OK  if OK
+ 220:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_STATUS_READ_ERROR if cannot read register
+ 221:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_STATUS_WRITE_ERROR if cannot write to register
+ 222:../../Drivers/BSP/Components/lan8742/lan8742.c ****   */
+ 223:../../Drivers/BSP/Components/lan8742/lan8742.c **** int32_t LAN8742_StartAutoNego(lan8742_Object_t *pObj)
+ 224:../../Drivers/BSP/Components/lan8742/lan8742.c **** {
+ 510              		.loc 1 224 1 is_stmt 1 view -0
+ 511              		.cfi_startproc
+ 512              		@ args = 0, pretend = 0, frame = 8
+ 513              		@ frame_needed = 0, uses_anonymous_args = 0
+ 514              		.loc 1 224 1 is_stmt 0 view .LVU143
+ 515 0000 10B5     		push	{r4, lr}
+ 516              	.LCFI15:
+ 517              		.cfi_def_cfa_offset 8
+ 518              		.cfi_offset 4, -8
+ 519              		.cfi_offset 14, -4
+ 520 0002 82B0     		sub	sp, sp, #8
+ 521              	.LCFI16:
+ 522              		.cfi_def_cfa_offset 16
+ 523 0004 0446     		mov	r4, r0
+ 225:../../Drivers/BSP/Components/lan8742/lan8742.c ****   uint32_t readval = 0;
+ 524              		.loc 1 225 3 is_stmt 1 view .LVU144
+ 525              		.loc 1 225 12 is_stmt 0 view .LVU145
+ 526 0006 0021     		movs	r1, #0
+ 527 0008 0191     		str	r1, [sp, #4]
+ 226:../../Drivers/BSP/Components/lan8742/lan8742.c ****   int32_t status = LAN8742_STATUS_OK;
+ 528              		.loc 1 226 3 is_stmt 1 view .LVU146
+ 529              	.LVL45:
+ 227:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 228:../../Drivers/BSP/Components/lan8742/lan8742.c ****   if(pObj->IO.ReadReg(pObj->DevAddr, LAN8742_BCR, &readval) >= 0)
+ 530              		.loc 1 228 3 view .LVU147
+ 531              		.loc 1 228 14 is_stmt 0 view .LVU148
+ 532 000a 4369     		ldr	r3, [r0, #20]
+ 533              		.loc 1 228 6 view .LVU149
+ 534 000c 01AA     		add	r2, sp, #4
+ 535 000e 0068     		ldr	r0, [r0]
+ 536              	.LVL46:
+ 537              		.loc 1 228 6 view .LVU150
+ 538 0010 9847     		blx	r3
+ 539              	.LVL47:
+ 540              		.loc 1 228 5 view .LVU151
+ 541 0012 0028     		cmp	r0, #0
+ 542 0014 0CDB     		blt	.L39
+ 229:../../Drivers/BSP/Components/lan8742/lan8742.c ****   {
+ 230:../../Drivers/BSP/Components/lan8742/lan8742.c ****     readval |= LAN8742_BCR_AUTONEGO_EN;
+ 543              		.loc 1 230 5 is_stmt 1 view .LVU152
+ 544              		.loc 1 230 13 is_stmt 0 view .LVU153
+ 545 0016 019A     		ldr	r2, [sp, #4]
+ARM GAS  /tmp/ccZeExFM.s 			page 15
+
+
+ 546 0018 42F48052 		orr	r2, r2, #4096
+ 547 001c 0192     		str	r2, [sp, #4]
+ 231:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 232:../../Drivers/BSP/Components/lan8742/lan8742.c ****     /* Apply configuration */
+ 233:../../Drivers/BSP/Components/lan8742/lan8742.c ****     if(pObj->IO.WriteReg(pObj->DevAddr, LAN8742_BCR, readval) < 0)
+ 548              		.loc 1 233 5 is_stmt 1 view .LVU154
+ 549              		.loc 1 233 16 is_stmt 0 view .LVU155
+ 550 001e 2369     		ldr	r3, [r4, #16]
+ 551              		.loc 1 233 8 view .LVU156
+ 552 0020 0021     		movs	r1, #0
+ 553 0022 2068     		ldr	r0, [r4]
+ 554 0024 9847     		blx	r3
+ 555              	.LVL48:
+ 556              		.loc 1 233 7 view .LVU157
+ 557 0026 0028     		cmp	r0, #0
+ 558 0028 05DB     		blt	.L40
+ 226:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 559              		.loc 1 226 11 view .LVU158
+ 560 002a 0020     		movs	r0, #0
+ 561              	.LVL49:
+ 562              	.L37:
+ 234:../../Drivers/BSP/Components/lan8742/lan8742.c ****     {
+ 235:../../Drivers/BSP/Components/lan8742/lan8742.c ****       status =  LAN8742_STATUS_WRITE_ERROR;
+ 236:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 237:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 238:../../Drivers/BSP/Components/lan8742/lan8742.c ****   else
+ 239:../../Drivers/BSP/Components/lan8742/lan8742.c ****   {
+ 240:../../Drivers/BSP/Components/lan8742/lan8742.c ****     status = LAN8742_STATUS_READ_ERROR;
+ 241:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 242:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 243:../../Drivers/BSP/Components/lan8742/lan8742.c ****   return status;
+ 244:../../Drivers/BSP/Components/lan8742/lan8742.c **** }
+ 563              		.loc 1 244 1 view .LVU159
+ 564 002c 02B0     		add	sp, sp, #8
+ 565              	.LCFI17:
+ 566              		.cfi_remember_state
+ 567              		.cfi_def_cfa_offset 8
+ 568              		@ sp needed
+ 569 002e 10BD     		pop	{r4, pc}
+ 570              	.LVL50:
+ 571              	.L39:
+ 572              	.LCFI18:
+ 573              		.cfi_restore_state
+ 240:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 574              		.loc 1 240 12 view .LVU160
+ 575 0030 6FF00400 		mvn	r0, #4
+ 576 0034 FAE7     		b	.L37
+ 577              	.L40:
+ 235:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 578              		.loc 1 235 14 view .LVU161
+ 579 0036 6FF00300 		mvn	r0, #3
+ 580              	.LVL51:
+ 243:../../Drivers/BSP/Components/lan8742/lan8742.c **** }
+ 581              		.loc 1 243 3 is_stmt 1 view .LVU162
+ 243:../../Drivers/BSP/Components/lan8742/lan8742.c **** }
+ 582              		.loc 1 243 10 is_stmt 0 view .LVU163
+ 583 003a F7E7     		b	.L37
+ARM GAS  /tmp/ccZeExFM.s 			page 16
+
+
+ 584              		.cfi_endproc
+ 585              	.LFE5:
+ 587              		.section	.text.LAN8742_GetLinkState,"ax",%progbits
+ 588              		.align	1
+ 589              		.global	LAN8742_GetLinkState
+ 590              		.syntax unified
+ 591              		.thumb
+ 592              		.thumb_func
+ 593              		.fpu fpv4-sp-d16
+ 595              	LAN8742_GetLinkState:
+ 596              	.LVL52:
+ 597              	.LFB6:
+ 245:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 246:../../Drivers/BSP/Components/lan8742/lan8742.c **** /**
+ 247:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @brief  Get the link state of LAN8742 device.
+ 248:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @param  pObj: Pointer to device object.
+ 249:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @param  pLinkState: Pointer to link state
+ 250:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @retval LAN8742_STATUS_LINK_DOWN  if link is down
+ 251:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_STATUS_AUTONEGO_NOTDONE if Auto nego not completed
+ 252:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_STATUS_100MBITS_FULLDUPLEX if 100Mb/s FD
+ 253:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_STATUS_100MBITS_HALFDUPLEX if 100Mb/s HD
+ 254:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_STATUS_10MBITS_FULLDUPLEX  if 10Mb/s FD
+ 255:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_STATUS_10MBITS_HALFDUPLEX  if 10Mb/s HD
+ 256:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_STATUS_READ_ERROR if cannot read register
+ 257:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_STATUS_WRITE_ERROR if cannot write to register
+ 258:../../Drivers/BSP/Components/lan8742/lan8742.c ****   */
+ 259:../../Drivers/BSP/Components/lan8742/lan8742.c **** int32_t LAN8742_GetLinkState(lan8742_Object_t *pObj)
+ 260:../../Drivers/BSP/Components/lan8742/lan8742.c **** {
+ 598              		.loc 1 260 1 is_stmt 1 view -0
+ 599              		.cfi_startproc
+ 600              		@ args = 0, pretend = 0, frame = 8
+ 601              		@ frame_needed = 0, uses_anonymous_args = 0
+ 602              		.loc 1 260 1 is_stmt 0 view .LVU165
+ 603 0000 10B5     		push	{r4, lr}
+ 604              	.LCFI19:
+ 605              		.cfi_def_cfa_offset 8
+ 606              		.cfi_offset 4, -8
+ 607              		.cfi_offset 14, -4
+ 608 0002 82B0     		sub	sp, sp, #8
+ 609              	.LCFI20:
+ 610              		.cfi_def_cfa_offset 16
+ 611 0004 0446     		mov	r4, r0
+ 261:../../Drivers/BSP/Components/lan8742/lan8742.c ****   uint32_t readval = 0;
+ 612              		.loc 1 261 3 is_stmt 1 view .LVU166
+ 613              		.loc 1 261 12 is_stmt 0 view .LVU167
+ 614 0006 0023     		movs	r3, #0
+ 615 0008 0193     		str	r3, [sp, #4]
+ 262:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 263:../../Drivers/BSP/Components/lan8742/lan8742.c ****   /* Read Status register  */
+ 264:../../Drivers/BSP/Components/lan8742/lan8742.c ****   if(pObj->IO.ReadReg(pObj->DevAddr, LAN8742_BSR, &readval) < 0)
+ 616              		.loc 1 264 3 is_stmt 1 view .LVU168
+ 617              		.loc 1 264 14 is_stmt 0 view .LVU169
+ 618 000a 4369     		ldr	r3, [r0, #20]
+ 619              		.loc 1 264 6 view .LVU170
+ 620 000c 01AA     		add	r2, sp, #4
+ 621 000e 0121     		movs	r1, #1
+ 622 0010 0068     		ldr	r0, [r0]
+ARM GAS  /tmp/ccZeExFM.s 			page 17
+
+
+ 623              	.LVL53:
+ 624              		.loc 1 264 6 view .LVU171
+ 625 0012 9847     		blx	r3
+ 626              	.LVL54:
+ 627              		.loc 1 264 5 view .LVU172
+ 628 0014 0028     		cmp	r0, #0
+ 629 0016 39DB     		blt	.L45
+ 265:../../Drivers/BSP/Components/lan8742/lan8742.c ****   {
+ 266:../../Drivers/BSP/Components/lan8742/lan8742.c ****     return LAN8742_STATUS_READ_ERROR;
+ 267:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 268:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 269:../../Drivers/BSP/Components/lan8742/lan8742.c ****   /* Read Status register again */
+ 270:../../Drivers/BSP/Components/lan8742/lan8742.c ****   if(pObj->IO.ReadReg(pObj->DevAddr, LAN8742_BSR, &readval) < 0)
+ 630              		.loc 1 270 3 is_stmt 1 view .LVU173
+ 631              		.loc 1 270 14 is_stmt 0 view .LVU174
+ 632 0018 6369     		ldr	r3, [r4, #20]
+ 633              		.loc 1 270 6 view .LVU175
+ 634 001a 01AA     		add	r2, sp, #4
+ 635 001c 0121     		movs	r1, #1
+ 636 001e 2068     		ldr	r0, [r4]
+ 637 0020 9847     		blx	r3
+ 638              	.LVL55:
+ 639              		.loc 1 270 5 view .LVU176
+ 640 0022 0028     		cmp	r0, #0
+ 641 0024 35DB     		blt	.L46
+ 271:../../Drivers/BSP/Components/lan8742/lan8742.c ****   {
+ 272:../../Drivers/BSP/Components/lan8742/lan8742.c ****     return LAN8742_STATUS_READ_ERROR;
+ 273:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 274:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 275:../../Drivers/BSP/Components/lan8742/lan8742.c ****   if((readval & LAN8742_BSR_LINK_STATUS) == 0)
+ 642              		.loc 1 275 3 is_stmt 1 view .LVU177
+ 643              		.loc 1 275 5 is_stmt 0 view .LVU178
+ 644 0026 019B     		ldr	r3, [sp, #4]
+ 645 0028 13F0040F 		tst	r3, #4
+ 646 002c 34D0     		beq	.L47
+ 276:../../Drivers/BSP/Components/lan8742/lan8742.c ****   {
+ 277:../../Drivers/BSP/Components/lan8742/lan8742.c ****     /* Return Link Down status */
+ 278:../../Drivers/BSP/Components/lan8742/lan8742.c ****     return LAN8742_STATUS_LINK_DOWN;
+ 279:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 280:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 281:../../Drivers/BSP/Components/lan8742/lan8742.c ****   /* Check Auto negotiation */
+ 282:../../Drivers/BSP/Components/lan8742/lan8742.c ****   if(pObj->IO.ReadReg(pObj->DevAddr, LAN8742_BCR, &readval) < 0)
+ 647              		.loc 1 282 3 is_stmt 1 view .LVU179
+ 648              		.loc 1 282 14 is_stmt 0 view .LVU180
+ 649 002e 6369     		ldr	r3, [r4, #20]
+ 650              		.loc 1 282 6 view .LVU181
+ 651 0030 01AA     		add	r2, sp, #4
+ 652 0032 0021     		movs	r1, #0
+ 653 0034 2068     		ldr	r0, [r4]
+ 654 0036 9847     		blx	r3
+ 655              	.LVL56:
+ 656              		.loc 1 282 5 view .LVU182
+ 657 0038 0028     		cmp	r0, #0
+ 658 003a 30DB     		blt	.L48
+ 283:../../Drivers/BSP/Components/lan8742/lan8742.c ****   {
+ 284:../../Drivers/BSP/Components/lan8742/lan8742.c ****     return LAN8742_STATUS_READ_ERROR;
+ 285:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ARM GAS  /tmp/ccZeExFM.s 			page 18
+
+
+ 286:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 287:../../Drivers/BSP/Components/lan8742/lan8742.c ****   if((readval & LAN8742_BCR_AUTONEGO_EN) != LAN8742_BCR_AUTONEGO_EN)
+ 659              		.loc 1 287 3 is_stmt 1 view .LVU183
+ 660              		.loc 1 287 15 is_stmt 0 view .LVU184
+ 661 003c 019B     		ldr	r3, [sp, #4]
+ 662              		.loc 1 287 5 view .LVU185
+ 663 003e 13F4805F 		tst	r3, #4096
+ 664 0042 0CD1     		bne	.L44
+ 288:../../Drivers/BSP/Components/lan8742/lan8742.c ****   {
+ 289:../../Drivers/BSP/Components/lan8742/lan8742.c ****     if(((readval & LAN8742_BCR_SPEED_SELECT) == LAN8742_BCR_SPEED_SELECT) && ((readval & LAN8742_BC
+ 665              		.loc 1 289 5 is_stmt 1 view .LVU186
+ 666              		.loc 1 289 75 is_stmt 0 view .LVU187
+ 667 0044 03F40452 		and	r2, r3, #8448
+ 668              		.loc 1 289 7 view .LVU188
+ 669 0048 B2F5045F 		cmp	r2, #8448
+ 670 004c 2AD0     		beq	.L49
+ 290:../../Drivers/BSP/Components/lan8742/lan8742.c ****     {
+ 291:../../Drivers/BSP/Components/lan8742/lan8742.c ****       return LAN8742_STATUS_100MBITS_FULLDUPLEX;
+ 292:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 293:../../Drivers/BSP/Components/lan8742/lan8742.c ****     else if ((readval & LAN8742_BCR_SPEED_SELECT) == LAN8742_BCR_SPEED_SELECT)
+ 671              		.loc 1 293 10 is_stmt 1 view .LVU189
+ 672              		.loc 1 293 13 is_stmt 0 view .LVU190
+ 673 004e 13F4005F 		tst	r3, #8192
+ 674 0052 29D1     		bne	.L50
+ 294:../../Drivers/BSP/Components/lan8742/lan8742.c ****     {
+ 295:../../Drivers/BSP/Components/lan8742/lan8742.c ****       return LAN8742_STATUS_100MBITS_HALFDUPLEX;
+ 296:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 297:../../Drivers/BSP/Components/lan8742/lan8742.c ****     else if ((readval & LAN8742_BCR_DUPLEX_MODE) == LAN8742_BCR_DUPLEX_MODE)
+ 675              		.loc 1 297 10 is_stmt 1 view .LVU191
+ 676              		.loc 1 297 13 is_stmt 0 view .LVU192
+ 677 0054 13F4807F 		tst	r3, #256
+ 678 0058 28D0     		beq	.L51
+ 298:../../Drivers/BSP/Components/lan8742/lan8742.c ****     {
+ 299:../../Drivers/BSP/Components/lan8742/lan8742.c ****       return LAN8742_STATUS_10MBITS_FULLDUPLEX;
+ 679              		.loc 1 299 14 view .LVU193
+ 680 005a 0420     		movs	r0, #4
+ 681 005c 1DE0     		b	.L42
+ 682              	.L44:
+ 300:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 301:../../Drivers/BSP/Components/lan8742/lan8742.c ****     else
+ 302:../../Drivers/BSP/Components/lan8742/lan8742.c ****     {
+ 303:../../Drivers/BSP/Components/lan8742/lan8742.c ****       return LAN8742_STATUS_10MBITS_HALFDUPLEX;
+ 304:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 305:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 306:../../Drivers/BSP/Components/lan8742/lan8742.c ****   else /* Auto Nego enabled */
+ 307:../../Drivers/BSP/Components/lan8742/lan8742.c ****   {
+ 308:../../Drivers/BSP/Components/lan8742/lan8742.c ****     if(pObj->IO.ReadReg(pObj->DevAddr, LAN8742_PHYSCSR, &readval) < 0)
+ 683              		.loc 1 308 5 is_stmt 1 view .LVU194
+ 684              		.loc 1 308 16 is_stmt 0 view .LVU195
+ 685 005e 6369     		ldr	r3, [r4, #20]
+ 686              		.loc 1 308 8 view .LVU196
+ 687 0060 01AA     		add	r2, sp, #4
+ 688 0062 1F21     		movs	r1, #31
+ 689 0064 2068     		ldr	r0, [r4]
+ 690 0066 9847     		blx	r3
+ 691              	.LVL57:
+ 692              		.loc 1 308 7 view .LVU197
+ARM GAS  /tmp/ccZeExFM.s 			page 19
+
+
+ 693 0068 0028     		cmp	r0, #0
+ 694 006a 21DB     		blt	.L52
+ 309:../../Drivers/BSP/Components/lan8742/lan8742.c ****     {
+ 310:../../Drivers/BSP/Components/lan8742/lan8742.c ****       return LAN8742_STATUS_READ_ERROR;
+ 311:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 312:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 313:../../Drivers/BSP/Components/lan8742/lan8742.c ****     /* Check if auto nego not done */
+ 314:../../Drivers/BSP/Components/lan8742/lan8742.c ****     if((readval & LAN8742_PHYSCSR_AUTONEGO_DONE) == 0)
+ 695              		.loc 1 314 5 is_stmt 1 view .LVU198
+ 696              		.loc 1 314 17 is_stmt 0 view .LVU199
+ 697 006c 019B     		ldr	r3, [sp, #4]
+ 698              		.loc 1 314 7 view .LVU200
+ 699 006e 13F4805F 		tst	r3, #4096
+ 700 0072 20D0     		beq	.L53
+ 315:../../Drivers/BSP/Components/lan8742/lan8742.c ****     {
+ 316:../../Drivers/BSP/Components/lan8742/lan8742.c ****       return LAN8742_STATUS_AUTONEGO_NOTDONE;
+ 317:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 318:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 319:../../Drivers/BSP/Components/lan8742/lan8742.c ****     if((readval & LAN8742_PHYSCSR_HCDSPEEDMASK) == LAN8742_PHYSCSR_100BTX_FD)
+ 701              		.loc 1 319 5 is_stmt 1 view .LVU201
+ 702              		.loc 1 319 17 is_stmt 0 view .LVU202
+ 703 0074 03F01C03 		and	r3, r3, #28
+ 704              		.loc 1 319 7 view .LVU203
+ 705 0078 182B     		cmp	r3, #24
+ 706 007a 1ED0     		beq	.L54
+ 320:../../Drivers/BSP/Components/lan8742/lan8742.c ****     {
+ 321:../../Drivers/BSP/Components/lan8742/lan8742.c ****       return LAN8742_STATUS_100MBITS_FULLDUPLEX;
+ 322:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 323:../../Drivers/BSP/Components/lan8742/lan8742.c ****     else if ((readval & LAN8742_PHYSCSR_HCDSPEEDMASK) == LAN8742_PHYSCSR_100BTX_HD)
+ 707              		.loc 1 323 10 is_stmt 1 view .LVU204
+ 708              		.loc 1 323 13 is_stmt 0 view .LVU205
+ 709 007c 082B     		cmp	r3, #8
+ 710 007e 1ED0     		beq	.L55
+ 324:../../Drivers/BSP/Components/lan8742/lan8742.c ****     {
+ 325:../../Drivers/BSP/Components/lan8742/lan8742.c ****       return LAN8742_STATUS_100MBITS_HALFDUPLEX;
+ 326:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 327:../../Drivers/BSP/Components/lan8742/lan8742.c ****     else if ((readval & LAN8742_PHYSCSR_HCDSPEEDMASK) == LAN8742_PHYSCSR_10BT_FD)
+ 711              		.loc 1 327 10 is_stmt 1 view .LVU206
+ 712              		.loc 1 327 13 is_stmt 0 view .LVU207
+ 713 0080 142B     		cmp	r3, #20
+ 714 0082 01D0     		beq	.L58
+ 328:../../Drivers/BSP/Components/lan8742/lan8742.c ****     {
+ 329:../../Drivers/BSP/Components/lan8742/lan8742.c ****       return LAN8742_STATUS_10MBITS_FULLDUPLEX;
+ 330:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 331:../../Drivers/BSP/Components/lan8742/lan8742.c ****     else
+ 332:../../Drivers/BSP/Components/lan8742/lan8742.c ****     {
+ 333:../../Drivers/BSP/Components/lan8742/lan8742.c ****       return LAN8742_STATUS_10MBITS_HALFDUPLEX;
+ 715              		.loc 1 333 14 view .LVU208
+ 716 0084 0520     		movs	r0, #5
+ 717 0086 08E0     		b	.L42
+ 718              	.L58:
+ 329:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 719              		.loc 1 329 14 view .LVU209
+ 720 0088 0420     		movs	r0, #4
+ 721 008a 06E0     		b	.L42
+ 722              	.L45:
+ 266:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ARM GAS  /tmp/ccZeExFM.s 			page 20
+
+
+ 723              		.loc 1 266 12 view .LVU210
+ 724 008c 6FF00400 		mvn	r0, #4
+ 725 0090 03E0     		b	.L42
+ 726              	.L46:
+ 272:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 727              		.loc 1 272 12 view .LVU211
+ 728 0092 6FF00400 		mvn	r0, #4
+ 729 0096 00E0     		b	.L42
+ 730              	.L47:
+ 278:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 731              		.loc 1 278 12 view .LVU212
+ 732 0098 0120     		movs	r0, #1
+ 733              	.L42:
+ 334:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 335:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 336:../../Drivers/BSP/Components/lan8742/lan8742.c **** }
+ 734              		.loc 1 336 1 view .LVU213
+ 735 009a 02B0     		add	sp, sp, #8
+ 736              	.LCFI21:
+ 737              		.cfi_remember_state
+ 738              		.cfi_def_cfa_offset 8
+ 739              		@ sp needed
+ 740 009c 10BD     		pop	{r4, pc}
+ 741              	.LVL58:
+ 742              	.L48:
+ 743              	.LCFI22:
+ 744              		.cfi_restore_state
+ 284:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 745              		.loc 1 284 12 view .LVU214
+ 746 009e 6FF00400 		mvn	r0, #4
+ 747 00a2 FAE7     		b	.L42
+ 748              	.L49:
+ 291:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 749              		.loc 1 291 14 view .LVU215
+ 750 00a4 0220     		movs	r0, #2
+ 751 00a6 F8E7     		b	.L42
+ 752              	.L50:
+ 295:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 753              		.loc 1 295 14 view .LVU216
+ 754 00a8 0320     		movs	r0, #3
+ 755 00aa F6E7     		b	.L42
+ 756              	.L51:
+ 303:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 757              		.loc 1 303 14 view .LVU217
+ 758 00ac 0520     		movs	r0, #5
+ 759 00ae F4E7     		b	.L42
+ 760              	.L52:
+ 310:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 761              		.loc 1 310 14 view .LVU218
+ 762 00b0 6FF00400 		mvn	r0, #4
+ 763 00b4 F1E7     		b	.L42
+ 764              	.L53:
+ 316:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 765              		.loc 1 316 14 view .LVU219
+ 766 00b6 0620     		movs	r0, #6
+ 767 00b8 EFE7     		b	.L42
+ 768              	.L54:
+ARM GAS  /tmp/ccZeExFM.s 			page 21
+
+
+ 321:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 769              		.loc 1 321 14 view .LVU220
+ 770 00ba 0220     		movs	r0, #2
+ 771 00bc EDE7     		b	.L42
+ 772              	.L55:
+ 325:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 773              		.loc 1 325 14 view .LVU221
+ 774 00be 0320     		movs	r0, #3
+ 775 00c0 EBE7     		b	.L42
+ 776              		.cfi_endproc
+ 777              	.LFE6:
+ 779              		.section	.text.LAN8742_SetLinkState,"ax",%progbits
+ 780              		.align	1
+ 781              		.global	LAN8742_SetLinkState
+ 782              		.syntax unified
+ 783              		.thumb
+ 784              		.thumb_func
+ 785              		.fpu fpv4-sp-d16
+ 787              	LAN8742_SetLinkState:
+ 788              	.LVL59:
+ 789              	.LFB7:
+ 337:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 338:../../Drivers/BSP/Components/lan8742/lan8742.c **** /**
+ 339:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @brief  Set the link state of LAN8742 device.
+ 340:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @param  pObj: Pointer to device object.
+ 341:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @param  pLinkState: link state can be one of the following
+ 342:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_STATUS_100MBITS_FULLDUPLEX if 100Mb/s FD
+ 343:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_STATUS_100MBITS_HALFDUPLEX if 100Mb/s HD
+ 344:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_STATUS_10MBITS_FULLDUPLEX  if 10Mb/s FD
+ 345:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_STATUS_10MBITS_HALFDUPLEX  if 10Mb/s HD
+ 346:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @retval LAN8742_STATUS_OK  if OK
+ 347:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_STATUS_ERROR  if parameter error
+ 348:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_STATUS_READ_ERROR if cannot read register
+ 349:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_STATUS_WRITE_ERROR if cannot write to register
+ 350:../../Drivers/BSP/Components/lan8742/lan8742.c ****   */
+ 351:../../Drivers/BSP/Components/lan8742/lan8742.c **** int32_t LAN8742_SetLinkState(lan8742_Object_t *pObj, uint32_t LinkState)
+ 352:../../Drivers/BSP/Components/lan8742/lan8742.c **** {
+ 790              		.loc 1 352 1 is_stmt 1 view -0
+ 791              		.cfi_startproc
+ 792              		@ args = 0, pretend = 0, frame = 8
+ 793              		@ frame_needed = 0, uses_anonymous_args = 0
+ 794              		.loc 1 352 1 is_stmt 0 view .LVU223
+ 795 0000 30B5     		push	{r4, r5, lr}
+ 796              	.LCFI23:
+ 797              		.cfi_def_cfa_offset 12
+ 798              		.cfi_offset 4, -12
+ 799              		.cfi_offset 5, -8
+ 800              		.cfi_offset 14, -4
+ 801 0002 83B0     		sub	sp, sp, #12
+ 802              	.LCFI24:
+ 803              		.cfi_def_cfa_offset 24
+ 804 0004 0446     		mov	r4, r0
+ 805 0006 0D46     		mov	r5, r1
+ 353:../../Drivers/BSP/Components/lan8742/lan8742.c ****   uint32_t bcrvalue = 0;
+ 806              		.loc 1 353 3 is_stmt 1 view .LVU224
+ 807              		.loc 1 353 12 is_stmt 0 view .LVU225
+ 808 0008 0021     		movs	r1, #0
+ARM GAS  /tmp/ccZeExFM.s 			page 22
+
+
+ 809              	.LVL60:
+ 810              		.loc 1 353 12 view .LVU226
+ 811 000a 0191     		str	r1, [sp, #4]
+ 354:../../Drivers/BSP/Components/lan8742/lan8742.c ****   int32_t status = LAN8742_STATUS_OK;
+ 812              		.loc 1 354 3 is_stmt 1 view .LVU227
+ 813              	.LVL61:
+ 355:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 356:../../Drivers/BSP/Components/lan8742/lan8742.c ****   if(pObj->IO.ReadReg(pObj->DevAddr, LAN8742_BCR, &bcrvalue) >= 0)
+ 814              		.loc 1 356 3 view .LVU228
+ 815              		.loc 1 356 14 is_stmt 0 view .LVU229
+ 816 000c 4369     		ldr	r3, [r0, #20]
+ 817              		.loc 1 356 6 view .LVU230
+ 818 000e 01AA     		add	r2, sp, #4
+ 819 0010 0068     		ldr	r0, [r0]
+ 820              	.LVL62:
+ 821              		.loc 1 356 6 view .LVU231
+ 822 0012 9847     		blx	r3
+ 823              	.LVL63:
+ 824              		.loc 1 356 5 view .LVU232
+ 825 0014 0028     		cmp	r0, #0
+ 826 0016 1EDB     		blt	.L64
+ 357:../../Drivers/BSP/Components/lan8742/lan8742.c ****   {
+ 358:../../Drivers/BSP/Components/lan8742/lan8742.c ****     /* Disable link config (Auto nego, speed and duplex) */
+ 359:../../Drivers/BSP/Components/lan8742/lan8742.c ****     bcrvalue &= ~(LAN8742_BCR_AUTONEGO_EN | LAN8742_BCR_SPEED_SELECT | LAN8742_BCR_DUPLEX_MODE);
+ 827              		.loc 1 359 5 is_stmt 1 view .LVU233
+ 828              		.loc 1 359 14 is_stmt 0 view .LVU234
+ 829 0018 019B     		ldr	r3, [sp, #4]
+ 830 001a 23F44453 		bic	r3, r3, #12544
+ 831 001e 0193     		str	r3, [sp, #4]
+ 360:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 361:../../Drivers/BSP/Components/lan8742/lan8742.c ****     if(LinkState == LAN8742_STATUS_100MBITS_FULLDUPLEX)
+ 832              		.loc 1 361 5 is_stmt 1 view .LVU235
+ 833              		.loc 1 361 7 is_stmt 0 view .LVU236
+ 834 0020 022D     		cmp	r5, #2
+ 835 0022 10D0     		beq	.L68
+ 362:../../Drivers/BSP/Components/lan8742/lan8742.c ****     {
+ 363:../../Drivers/BSP/Components/lan8742/lan8742.c ****       bcrvalue |= (LAN8742_BCR_SPEED_SELECT | LAN8742_BCR_DUPLEX_MODE);
+ 364:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 365:../../Drivers/BSP/Components/lan8742/lan8742.c ****     else if (LinkState == LAN8742_STATUS_100MBITS_HALFDUPLEX)
+ 836              		.loc 1 365 10 is_stmt 1 view .LVU237
+ 837              		.loc 1 365 13 is_stmt 0 view .LVU238
+ 838 0024 032D     		cmp	r5, #3
+ 839 0026 12D0     		beq	.L69
+ 366:../../Drivers/BSP/Components/lan8742/lan8742.c ****     {
+ 367:../../Drivers/BSP/Components/lan8742/lan8742.c ****       bcrvalue |= LAN8742_BCR_SPEED_SELECT;
+ 368:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 369:../../Drivers/BSP/Components/lan8742/lan8742.c ****     else if (LinkState == LAN8742_STATUS_10MBITS_FULLDUPLEX)
+ 840              		.loc 1 369 10 is_stmt 1 view .LVU239
+ 841              		.loc 1 369 13 is_stmt 0 view .LVU240
+ 842 0028 042D     		cmp	r5, #4
+ 843 002a 17D1     		bne	.L65
+ 370:../../Drivers/BSP/Components/lan8742/lan8742.c ****     {
+ 371:../../Drivers/BSP/Components/lan8742/lan8742.c ****       bcrvalue |= LAN8742_BCR_DUPLEX_MODE;
+ 844              		.loc 1 371 7 is_stmt 1 view .LVU241
+ 845              		.loc 1 371 16 is_stmt 0 view .LVU242
+ 846 002c 43F48073 		orr	r3, r3, #256
+ 847 0030 0193     		str	r3, [sp, #4]
+ARM GAS  /tmp/ccZeExFM.s 			page 23
+
+
+ 372:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 373:../../Drivers/BSP/Components/lan8742/lan8742.c ****     else
+ 374:../../Drivers/BSP/Components/lan8742/lan8742.c ****     {
+ 375:../../Drivers/BSP/Components/lan8742/lan8742.c ****       /* Wrong link status parameter */
+ 376:../../Drivers/BSP/Components/lan8742/lan8742.c ****       status = LAN8742_STATUS_ERROR;
+ 377:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 378:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 379:../../Drivers/BSP/Components/lan8742/lan8742.c ****   else
+ 380:../../Drivers/BSP/Components/lan8742/lan8742.c ****   {
+ 381:../../Drivers/BSP/Components/lan8742/lan8742.c ****     status = LAN8742_STATUS_READ_ERROR;
+ 382:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 383:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 384:../../Drivers/BSP/Components/lan8742/lan8742.c ****   if(status == LAN8742_STATUS_OK)
+ 848              		.loc 1 384 3 is_stmt 1 view .LVU243
+ 849              	.L62:
+ 385:../../Drivers/BSP/Components/lan8742/lan8742.c ****   {
+ 386:../../Drivers/BSP/Components/lan8742/lan8742.c ****     /* Apply configuration */
+ 387:../../Drivers/BSP/Components/lan8742/lan8742.c ****     if(pObj->IO.WriteReg(pObj->DevAddr, LAN8742_BCR, bcrvalue) < 0)
+ 850              		.loc 1 387 5 view .LVU244
+ 851              		.loc 1 387 16 is_stmt 0 view .LVU245
+ 852 0032 2369     		ldr	r3, [r4, #16]
+ 853              		.loc 1 387 8 view .LVU246
+ 854 0034 019A     		ldr	r2, [sp, #4]
+ 855 0036 0021     		movs	r1, #0
+ 856 0038 2068     		ldr	r0, [r4]
+ 857 003a 9847     		blx	r3
+ 858              	.LVL64:
+ 859              		.loc 1 387 7 view .LVU247
+ 860 003c 0028     		cmp	r0, #0
+ 861 003e 10DB     		blt	.L66
+ 862 0040 0020     		movs	r0, #0
+ 863              	.LVL65:
+ 864              	.L59:
+ 388:../../Drivers/BSP/Components/lan8742/lan8742.c ****     {
+ 389:../../Drivers/BSP/Components/lan8742/lan8742.c ****       status = LAN8742_STATUS_WRITE_ERROR;
+ 390:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 391:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 392:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 393:../../Drivers/BSP/Components/lan8742/lan8742.c ****   return status;
+ 394:../../Drivers/BSP/Components/lan8742/lan8742.c **** }
+ 865              		.loc 1 394 1 view .LVU248
+ 866 0042 03B0     		add	sp, sp, #12
+ 867              	.LCFI25:
+ 868              		.cfi_remember_state
+ 869              		.cfi_def_cfa_offset 12
+ 870              		@ sp needed
+ 871 0044 30BD     		pop	{r4, r5, pc}
+ 872              	.LVL66:
+ 873              	.L68:
+ 874              	.LCFI26:
+ 875              		.cfi_restore_state
+ 363:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 876              		.loc 1 363 7 is_stmt 1 view .LVU249
+ 363:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 877              		.loc 1 363 16 is_stmt 0 view .LVU250
+ 878 0046 43F40453 		orr	r3, r3, #8448
+ 879 004a 0193     		str	r3, [sp, #4]
+ARM GAS  /tmp/ccZeExFM.s 			page 24
+
+
+ 384:../../Drivers/BSP/Components/lan8742/lan8742.c ****   {
+ 880              		.loc 1 384 3 is_stmt 1 view .LVU251
+ 881 004c F1E7     		b	.L62
+ 882              	.L69:
+ 367:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 883              		.loc 1 367 7 view .LVU252
+ 367:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 884              		.loc 1 367 16 is_stmt 0 view .LVU253
+ 885 004e 43F40053 		orr	r3, r3, #8192
+ 886 0052 0193     		str	r3, [sp, #4]
+ 384:../../Drivers/BSP/Components/lan8742/lan8742.c ****   {
+ 887              		.loc 1 384 3 is_stmt 1 view .LVU254
+ 888 0054 EDE7     		b	.L62
+ 889              	.L64:
+ 381:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 890              		.loc 1 381 12 is_stmt 0 view .LVU255
+ 891 0056 6FF00400 		mvn	r0, #4
+ 892 005a F2E7     		b	.L59
+ 893              	.L65:
+ 376:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 894              		.loc 1 376 14 view .LVU256
+ 895 005c 4FF0FF30 		mov	r0, #-1
+ 896 0060 EFE7     		b	.L59
+ 897              	.L66:
+ 389:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 898              		.loc 1 389 14 view .LVU257
+ 899 0062 6FF00300 		mvn	r0, #3
+ 900              	.LVL67:
+ 393:../../Drivers/BSP/Components/lan8742/lan8742.c **** }
+ 901              		.loc 1 393 3 is_stmt 1 view .LVU258
+ 393:../../Drivers/BSP/Components/lan8742/lan8742.c **** }
+ 902              		.loc 1 393 10 is_stmt 0 view .LVU259
+ 903 0066 ECE7     		b	.L59
+ 904              		.cfi_endproc
+ 905              	.LFE7:
+ 907              		.section	.text.LAN8742_EnableLoopbackMode,"ax",%progbits
+ 908              		.align	1
+ 909              		.global	LAN8742_EnableLoopbackMode
+ 910              		.syntax unified
+ 911              		.thumb
+ 912              		.thumb_func
+ 913              		.fpu fpv4-sp-d16
+ 915              	LAN8742_EnableLoopbackMode:
+ 916              	.LVL68:
+ 917              	.LFB8:
+ 395:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 396:../../Drivers/BSP/Components/lan8742/lan8742.c **** /**
+ 397:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @brief  Enable loopback mode.
+ 398:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @param  pObj: Pointer to device object.
+ 399:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @retval LAN8742_STATUS_OK  if OK
+ 400:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_STATUS_READ_ERROR if cannot read register
+ 401:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_STATUS_WRITE_ERROR if cannot write to register
+ 402:../../Drivers/BSP/Components/lan8742/lan8742.c ****   */
+ 403:../../Drivers/BSP/Components/lan8742/lan8742.c **** int32_t LAN8742_EnableLoopbackMode(lan8742_Object_t *pObj)
+ 404:../../Drivers/BSP/Components/lan8742/lan8742.c **** {
+ 918              		.loc 1 404 1 is_stmt 1 view -0
+ 919              		.cfi_startproc
+ARM GAS  /tmp/ccZeExFM.s 			page 25
+
+
+ 920              		@ args = 0, pretend = 0, frame = 8
+ 921              		@ frame_needed = 0, uses_anonymous_args = 0
+ 922              		.loc 1 404 1 is_stmt 0 view .LVU261
+ 923 0000 10B5     		push	{r4, lr}
+ 924              	.LCFI27:
+ 925              		.cfi_def_cfa_offset 8
+ 926              		.cfi_offset 4, -8
+ 927              		.cfi_offset 14, -4
+ 928 0002 82B0     		sub	sp, sp, #8
+ 929              	.LCFI28:
+ 930              		.cfi_def_cfa_offset 16
+ 931 0004 0446     		mov	r4, r0
+ 405:../../Drivers/BSP/Components/lan8742/lan8742.c ****   uint32_t readval = 0;
+ 932              		.loc 1 405 3 is_stmt 1 view .LVU262
+ 933              		.loc 1 405 12 is_stmt 0 view .LVU263
+ 934 0006 0021     		movs	r1, #0
+ 935 0008 0191     		str	r1, [sp, #4]
+ 406:../../Drivers/BSP/Components/lan8742/lan8742.c ****   int32_t status = LAN8742_STATUS_OK;
+ 936              		.loc 1 406 3 is_stmt 1 view .LVU264
+ 937              	.LVL69:
+ 407:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 408:../../Drivers/BSP/Components/lan8742/lan8742.c ****   if(pObj->IO.ReadReg(pObj->DevAddr, LAN8742_BCR, &readval) >= 0)
+ 938              		.loc 1 408 3 view .LVU265
+ 939              		.loc 1 408 14 is_stmt 0 view .LVU266
+ 940 000a 4369     		ldr	r3, [r0, #20]
+ 941              		.loc 1 408 6 view .LVU267
+ 942 000c 01AA     		add	r2, sp, #4
+ 943 000e 0068     		ldr	r0, [r0]
+ 944              	.LVL70:
+ 945              		.loc 1 408 6 view .LVU268
+ 946 0010 9847     		blx	r3
+ 947              	.LVL71:
+ 948              		.loc 1 408 5 view .LVU269
+ 949 0012 0028     		cmp	r0, #0
+ 950 0014 0CDB     		blt	.L72
+ 409:../../Drivers/BSP/Components/lan8742/lan8742.c ****   {
+ 410:../../Drivers/BSP/Components/lan8742/lan8742.c ****     readval |= LAN8742_BCR_LOOPBACK;
+ 951              		.loc 1 410 5 is_stmt 1 view .LVU270
+ 952              		.loc 1 410 13 is_stmt 0 view .LVU271
+ 953 0016 019A     		ldr	r2, [sp, #4]
+ 954 0018 42F48042 		orr	r2, r2, #16384
+ 955 001c 0192     		str	r2, [sp, #4]
+ 411:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 412:../../Drivers/BSP/Components/lan8742/lan8742.c ****     /* Apply configuration */
+ 413:../../Drivers/BSP/Components/lan8742/lan8742.c ****     if(pObj->IO.WriteReg(pObj->DevAddr, LAN8742_BCR, readval) < 0)
+ 956              		.loc 1 413 5 is_stmt 1 view .LVU272
+ 957              		.loc 1 413 16 is_stmt 0 view .LVU273
+ 958 001e 2369     		ldr	r3, [r4, #16]
+ 959              		.loc 1 413 8 view .LVU274
+ 960 0020 0021     		movs	r1, #0
+ 961 0022 2068     		ldr	r0, [r4]
+ 962 0024 9847     		blx	r3
+ 963              	.LVL72:
+ 964              		.loc 1 413 7 view .LVU275
+ 965 0026 0028     		cmp	r0, #0
+ 966 0028 05DB     		blt	.L73
+ 406:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ARM GAS  /tmp/ccZeExFM.s 			page 26
+
+
+ 967              		.loc 1 406 11 view .LVU276
+ 968 002a 0020     		movs	r0, #0
+ 969              	.LVL73:
+ 970              	.L70:
+ 414:../../Drivers/BSP/Components/lan8742/lan8742.c ****     {
+ 415:../../Drivers/BSP/Components/lan8742/lan8742.c ****       status = LAN8742_STATUS_WRITE_ERROR;
+ 416:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 417:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 418:../../Drivers/BSP/Components/lan8742/lan8742.c ****   else
+ 419:../../Drivers/BSP/Components/lan8742/lan8742.c ****   {
+ 420:../../Drivers/BSP/Components/lan8742/lan8742.c ****     status = LAN8742_STATUS_READ_ERROR;
+ 421:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 422:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 423:../../Drivers/BSP/Components/lan8742/lan8742.c ****   return status;
+ 424:../../Drivers/BSP/Components/lan8742/lan8742.c **** }
+ 971              		.loc 1 424 1 view .LVU277
+ 972 002c 02B0     		add	sp, sp, #8
+ 973              	.LCFI29:
+ 974              		.cfi_remember_state
+ 975              		.cfi_def_cfa_offset 8
+ 976              		@ sp needed
+ 977 002e 10BD     		pop	{r4, pc}
+ 978              	.LVL74:
+ 979              	.L72:
+ 980              	.LCFI30:
+ 981              		.cfi_restore_state
+ 420:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 982              		.loc 1 420 12 view .LVU278
+ 983 0030 6FF00400 		mvn	r0, #4
+ 984 0034 FAE7     		b	.L70
+ 985              	.L73:
+ 415:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 986              		.loc 1 415 14 view .LVU279
+ 987 0036 6FF00300 		mvn	r0, #3
+ 988              	.LVL75:
+ 423:../../Drivers/BSP/Components/lan8742/lan8742.c **** }
+ 989              		.loc 1 423 3 is_stmt 1 view .LVU280
+ 423:../../Drivers/BSP/Components/lan8742/lan8742.c **** }
+ 990              		.loc 1 423 10 is_stmt 0 view .LVU281
+ 991 003a F7E7     		b	.L70
+ 992              		.cfi_endproc
+ 993              	.LFE8:
+ 995              		.section	.text.LAN8742_DisableLoopbackMode,"ax",%progbits
+ 996              		.align	1
+ 997              		.global	LAN8742_DisableLoopbackMode
+ 998              		.syntax unified
+ 999              		.thumb
+ 1000              		.thumb_func
+ 1001              		.fpu fpv4-sp-d16
+ 1003              	LAN8742_DisableLoopbackMode:
+ 1004              	.LVL76:
+ 1005              	.LFB9:
+ 425:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 426:../../Drivers/BSP/Components/lan8742/lan8742.c **** /**
+ 427:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @brief  Disable loopback mode.
+ 428:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @param  pObj: Pointer to device object.
+ 429:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @retval LAN8742_STATUS_OK  if OK
+ARM GAS  /tmp/ccZeExFM.s 			page 27
+
+
+ 430:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_STATUS_READ_ERROR if cannot read register
+ 431:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_STATUS_WRITE_ERROR if cannot write to register
+ 432:../../Drivers/BSP/Components/lan8742/lan8742.c ****   */
+ 433:../../Drivers/BSP/Components/lan8742/lan8742.c **** int32_t LAN8742_DisableLoopbackMode(lan8742_Object_t *pObj)
+ 434:../../Drivers/BSP/Components/lan8742/lan8742.c **** {
+ 1006              		.loc 1 434 1 is_stmt 1 view -0
+ 1007              		.cfi_startproc
+ 1008              		@ args = 0, pretend = 0, frame = 8
+ 1009              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1010              		.loc 1 434 1 is_stmt 0 view .LVU283
+ 1011 0000 10B5     		push	{r4, lr}
+ 1012              	.LCFI31:
+ 1013              		.cfi_def_cfa_offset 8
+ 1014              		.cfi_offset 4, -8
+ 1015              		.cfi_offset 14, -4
+ 1016 0002 82B0     		sub	sp, sp, #8
+ 1017              	.LCFI32:
+ 1018              		.cfi_def_cfa_offset 16
+ 1019 0004 0446     		mov	r4, r0
+ 435:../../Drivers/BSP/Components/lan8742/lan8742.c ****   uint32_t readval = 0;
+ 1020              		.loc 1 435 3 is_stmt 1 view .LVU284
+ 1021              		.loc 1 435 12 is_stmt 0 view .LVU285
+ 1022 0006 0021     		movs	r1, #0
+ 1023 0008 0191     		str	r1, [sp, #4]
+ 436:../../Drivers/BSP/Components/lan8742/lan8742.c ****   int32_t status = LAN8742_STATUS_OK;
+ 1024              		.loc 1 436 3 is_stmt 1 view .LVU286
+ 1025              	.LVL77:
+ 437:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 438:../../Drivers/BSP/Components/lan8742/lan8742.c ****   if(pObj->IO.ReadReg(pObj->DevAddr, LAN8742_BCR, &readval) >= 0)
+ 1026              		.loc 1 438 3 view .LVU287
+ 1027              		.loc 1 438 14 is_stmt 0 view .LVU288
+ 1028 000a 4369     		ldr	r3, [r0, #20]
+ 1029              		.loc 1 438 6 view .LVU289
+ 1030 000c 01AA     		add	r2, sp, #4
+ 1031 000e 0068     		ldr	r0, [r0]
+ 1032              	.LVL78:
+ 1033              		.loc 1 438 6 view .LVU290
+ 1034 0010 9847     		blx	r3
+ 1035              	.LVL79:
+ 1036              		.loc 1 438 5 view .LVU291
+ 1037 0012 0028     		cmp	r0, #0
+ 1038 0014 0CDB     		blt	.L77
+ 439:../../Drivers/BSP/Components/lan8742/lan8742.c ****   {
+ 440:../../Drivers/BSP/Components/lan8742/lan8742.c ****     readval &= ~LAN8742_BCR_LOOPBACK;
+ 1039              		.loc 1 440 5 is_stmt 1 view .LVU292
+ 1040              		.loc 1 440 13 is_stmt 0 view .LVU293
+ 1041 0016 019A     		ldr	r2, [sp, #4]
+ 1042 0018 22F48042 		bic	r2, r2, #16384
+ 1043 001c 0192     		str	r2, [sp, #4]
+ 441:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 442:../../Drivers/BSP/Components/lan8742/lan8742.c ****     /* Apply configuration */
+ 443:../../Drivers/BSP/Components/lan8742/lan8742.c ****     if(pObj->IO.WriteReg(pObj->DevAddr, LAN8742_BCR, readval) < 0)
+ 1044              		.loc 1 443 5 is_stmt 1 view .LVU294
+ 1045              		.loc 1 443 16 is_stmt 0 view .LVU295
+ 1046 001e 2369     		ldr	r3, [r4, #16]
+ 1047              		.loc 1 443 8 view .LVU296
+ 1048 0020 0021     		movs	r1, #0
+ARM GAS  /tmp/ccZeExFM.s 			page 28
+
+
+ 1049 0022 2068     		ldr	r0, [r4]
+ 1050 0024 9847     		blx	r3
+ 1051              	.LVL80:
+ 1052              		.loc 1 443 7 view .LVU297
+ 1053 0026 0028     		cmp	r0, #0
+ 1054 0028 05DB     		blt	.L78
+ 436:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 1055              		.loc 1 436 11 view .LVU298
+ 1056 002a 0020     		movs	r0, #0
+ 1057              	.LVL81:
+ 1058              	.L75:
+ 444:../../Drivers/BSP/Components/lan8742/lan8742.c ****     {
+ 445:../../Drivers/BSP/Components/lan8742/lan8742.c ****       status =  LAN8742_STATUS_WRITE_ERROR;
+ 446:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 447:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 448:../../Drivers/BSP/Components/lan8742/lan8742.c ****   else
+ 449:../../Drivers/BSP/Components/lan8742/lan8742.c ****   {
+ 450:../../Drivers/BSP/Components/lan8742/lan8742.c ****     status = LAN8742_STATUS_READ_ERROR;
+ 451:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 452:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 453:../../Drivers/BSP/Components/lan8742/lan8742.c ****   return status;
+ 454:../../Drivers/BSP/Components/lan8742/lan8742.c **** }
+ 1059              		.loc 1 454 1 view .LVU299
+ 1060 002c 02B0     		add	sp, sp, #8
+ 1061              	.LCFI33:
+ 1062              		.cfi_remember_state
+ 1063              		.cfi_def_cfa_offset 8
+ 1064              		@ sp needed
+ 1065 002e 10BD     		pop	{r4, pc}
+ 1066              	.LVL82:
+ 1067              	.L77:
+ 1068              	.LCFI34:
+ 1069              		.cfi_restore_state
+ 450:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 1070              		.loc 1 450 12 view .LVU300
+ 1071 0030 6FF00400 		mvn	r0, #4
+ 1072 0034 FAE7     		b	.L75
+ 1073              	.L78:
+ 445:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 1074              		.loc 1 445 14 view .LVU301
+ 1075 0036 6FF00300 		mvn	r0, #3
+ 1076              	.LVL83:
+ 453:../../Drivers/BSP/Components/lan8742/lan8742.c **** }
+ 1077              		.loc 1 453 3 is_stmt 1 view .LVU302
+ 453:../../Drivers/BSP/Components/lan8742/lan8742.c **** }
+ 1078              		.loc 1 453 10 is_stmt 0 view .LVU303
+ 1079 003a F7E7     		b	.L75
+ 1080              		.cfi_endproc
+ 1081              	.LFE9:
+ 1083              		.section	.text.LAN8742_EnableIT,"ax",%progbits
+ 1084              		.align	1
+ 1085              		.global	LAN8742_EnableIT
+ 1086              		.syntax unified
+ 1087              		.thumb
+ 1088              		.thumb_func
+ 1089              		.fpu fpv4-sp-d16
+ 1091              	LAN8742_EnableIT:
+ARM GAS  /tmp/ccZeExFM.s 			page 29
+
+
+ 1092              	.LVL84:
+ 1093              	.LFB10:
+ 455:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 456:../../Drivers/BSP/Components/lan8742/lan8742.c **** /**
+ 457:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @brief  Enable IT source.
+ 458:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @param  pObj: Pointer to device object.
+ 459:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @param  Interrupt: IT source to be enabled
+ 460:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         should be a value or a combination of the following:
+ 461:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_WOL_IT
+ 462:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_ENERGYON_IT
+ 463:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_AUTONEGO_COMPLETE_IT
+ 464:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_REMOTE_FAULT_IT
+ 465:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_LINK_DOWN_IT
+ 466:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_AUTONEGO_LP_ACK_IT
+ 467:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_PARALLEL_DETECTION_FAULT_IT
+ 468:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_AUTONEGO_PAGE_RECEIVED_IT
+ 469:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @retval LAN8742_STATUS_OK  if OK
+ 470:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_STATUS_READ_ERROR if cannot read register
+ 471:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_STATUS_WRITE_ERROR if cannot write to register
+ 472:../../Drivers/BSP/Components/lan8742/lan8742.c ****   */
+ 473:../../Drivers/BSP/Components/lan8742/lan8742.c **** int32_t LAN8742_EnableIT(lan8742_Object_t *pObj, uint32_t Interrupt)
+ 474:../../Drivers/BSP/Components/lan8742/lan8742.c **** {
+ 1094              		.loc 1 474 1 is_stmt 1 view -0
+ 1095              		.cfi_startproc
+ 1096              		@ args = 0, pretend = 0, frame = 8
+ 1097              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1098              		.loc 1 474 1 is_stmt 0 view .LVU305
+ 1099 0000 30B5     		push	{r4, r5, lr}
+ 1100              	.LCFI35:
+ 1101              		.cfi_def_cfa_offset 12
+ 1102              		.cfi_offset 4, -12
+ 1103              		.cfi_offset 5, -8
+ 1104              		.cfi_offset 14, -4
+ 1105 0002 83B0     		sub	sp, sp, #12
+ 1106              	.LCFI36:
+ 1107              		.cfi_def_cfa_offset 24
+ 1108 0004 0446     		mov	r4, r0
+ 1109 0006 0D46     		mov	r5, r1
+ 475:../../Drivers/BSP/Components/lan8742/lan8742.c ****   uint32_t readval = 0;
+ 1110              		.loc 1 475 3 is_stmt 1 view .LVU306
+ 1111              		.loc 1 475 12 is_stmt 0 view .LVU307
+ 1112 0008 0023     		movs	r3, #0
+ 1113 000a 0193     		str	r3, [sp, #4]
+ 476:../../Drivers/BSP/Components/lan8742/lan8742.c ****   int32_t status = LAN8742_STATUS_OK;
+ 1114              		.loc 1 476 3 is_stmt 1 view .LVU308
+ 1115              	.LVL85:
+ 477:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 478:../../Drivers/BSP/Components/lan8742/lan8742.c ****   if(pObj->IO.ReadReg(pObj->DevAddr, LAN8742_IMR, &readval) >= 0)
+ 1116              		.loc 1 478 3 view .LVU309
+ 1117              		.loc 1 478 14 is_stmt 0 view .LVU310
+ 1118 000c 4369     		ldr	r3, [r0, #20]
+ 1119              		.loc 1 478 6 view .LVU311
+ 1120 000e 01AA     		add	r2, sp, #4
+ 1121 0010 1E21     		movs	r1, #30
+ 1122              	.LVL86:
+ 1123              		.loc 1 478 6 view .LVU312
+ 1124 0012 0068     		ldr	r0, [r0]
+ARM GAS  /tmp/ccZeExFM.s 			page 30
+
+
+ 1125              	.LVL87:
+ 1126              		.loc 1 478 6 view .LVU313
+ 1127 0014 9847     		blx	r3
+ 1128              	.LVL88:
+ 1129              		.loc 1 478 5 view .LVU314
+ 1130 0016 0028     		cmp	r0, #0
+ 1131 0018 0BDB     		blt	.L82
+ 479:../../Drivers/BSP/Components/lan8742/lan8742.c ****   {
+ 480:../../Drivers/BSP/Components/lan8742/lan8742.c ****     readval |= Interrupt;
+ 1132              		.loc 1 480 5 is_stmt 1 view .LVU315
+ 1133              		.loc 1 480 13 is_stmt 0 view .LVU316
+ 1134 001a 019A     		ldr	r2, [sp, #4]
+ 1135 001c 2A43     		orrs	r2, r2, r5
+ 1136 001e 0192     		str	r2, [sp, #4]
+ 481:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 482:../../Drivers/BSP/Components/lan8742/lan8742.c ****     /* Apply configuration */
+ 483:../../Drivers/BSP/Components/lan8742/lan8742.c ****     if(pObj->IO.WriteReg(pObj->DevAddr, LAN8742_IMR, readval) < 0)
+ 1137              		.loc 1 483 5 is_stmt 1 view .LVU317
+ 1138              		.loc 1 483 16 is_stmt 0 view .LVU318
+ 1139 0020 2369     		ldr	r3, [r4, #16]
+ 1140              		.loc 1 483 8 view .LVU319
+ 1141 0022 1E21     		movs	r1, #30
+ 1142 0024 2068     		ldr	r0, [r4]
+ 1143 0026 9847     		blx	r3
+ 1144              	.LVL89:
+ 1145              		.loc 1 483 7 view .LVU320
+ 1146 0028 0028     		cmp	r0, #0
+ 1147 002a 05DB     		blt	.L83
+ 476:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 1148              		.loc 1 476 11 view .LVU321
+ 1149 002c 0020     		movs	r0, #0
+ 1150              	.LVL90:
+ 1151              	.L80:
+ 484:../../Drivers/BSP/Components/lan8742/lan8742.c ****     {
+ 485:../../Drivers/BSP/Components/lan8742/lan8742.c ****       status =  LAN8742_STATUS_WRITE_ERROR;
+ 486:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 487:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 488:../../Drivers/BSP/Components/lan8742/lan8742.c ****   else
+ 489:../../Drivers/BSP/Components/lan8742/lan8742.c ****   {
+ 490:../../Drivers/BSP/Components/lan8742/lan8742.c ****     status = LAN8742_STATUS_READ_ERROR;
+ 491:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 492:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 493:../../Drivers/BSP/Components/lan8742/lan8742.c ****   return status;
+ 494:../../Drivers/BSP/Components/lan8742/lan8742.c **** }
+ 1152              		.loc 1 494 1 view .LVU322
+ 1153 002e 03B0     		add	sp, sp, #12
+ 1154              	.LCFI37:
+ 1155              		.cfi_remember_state
+ 1156              		.cfi_def_cfa_offset 12
+ 1157              		@ sp needed
+ 1158 0030 30BD     		pop	{r4, r5, pc}
+ 1159              	.LVL91:
+ 1160              	.L82:
+ 1161              	.LCFI38:
+ 1162              		.cfi_restore_state
+ 490:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 1163              		.loc 1 490 12 view .LVU323
+ARM GAS  /tmp/ccZeExFM.s 			page 31
+
+
+ 1164 0032 6FF00400 		mvn	r0, #4
+ 1165 0036 FAE7     		b	.L80
+ 1166              	.L83:
+ 485:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 1167              		.loc 1 485 14 view .LVU324
+ 1168 0038 6FF00300 		mvn	r0, #3
+ 1169              	.LVL92:
+ 493:../../Drivers/BSP/Components/lan8742/lan8742.c **** }
+ 1170              		.loc 1 493 3 is_stmt 1 view .LVU325
+ 493:../../Drivers/BSP/Components/lan8742/lan8742.c **** }
+ 1171              		.loc 1 493 10 is_stmt 0 view .LVU326
+ 1172 003c F7E7     		b	.L80
+ 1173              		.cfi_endproc
+ 1174              	.LFE10:
+ 1176              		.section	.text.LAN8742_DisableIT,"ax",%progbits
+ 1177              		.align	1
+ 1178              		.global	LAN8742_DisableIT
+ 1179              		.syntax unified
+ 1180              		.thumb
+ 1181              		.thumb_func
+ 1182              		.fpu fpv4-sp-d16
+ 1184              	LAN8742_DisableIT:
+ 1185              	.LVL93:
+ 1186              	.LFB11:
+ 495:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 496:../../Drivers/BSP/Components/lan8742/lan8742.c **** /**
+ 497:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @brief  Disable IT source.
+ 498:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @param  pObj: Pointer to device object.
+ 499:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @param  Interrupt: IT source to be disabled
+ 500:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         should be a value or a combination of the following:
+ 501:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_WOL_IT
+ 502:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_ENERGYON_IT
+ 503:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_AUTONEGO_COMPLETE_IT
+ 504:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_REMOTE_FAULT_IT
+ 505:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_LINK_DOWN_IT
+ 506:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_AUTONEGO_LP_ACK_IT
+ 507:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_PARALLEL_DETECTION_FAULT_IT
+ 508:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_AUTONEGO_PAGE_RECEIVED_IT
+ 509:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @retval LAN8742_STATUS_OK  if OK
+ 510:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_STATUS_READ_ERROR if cannot read register
+ 511:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_STATUS_WRITE_ERROR if cannot write to register
+ 512:../../Drivers/BSP/Components/lan8742/lan8742.c ****   */
+ 513:../../Drivers/BSP/Components/lan8742/lan8742.c **** int32_t LAN8742_DisableIT(lan8742_Object_t *pObj, uint32_t Interrupt)
+ 514:../../Drivers/BSP/Components/lan8742/lan8742.c **** {
+ 1187              		.loc 1 514 1 is_stmt 1 view -0
+ 1188              		.cfi_startproc
+ 1189              		@ args = 0, pretend = 0, frame = 8
+ 1190              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1191              		.loc 1 514 1 is_stmt 0 view .LVU328
+ 1192 0000 30B5     		push	{r4, r5, lr}
+ 1193              	.LCFI39:
+ 1194              		.cfi_def_cfa_offset 12
+ 1195              		.cfi_offset 4, -12
+ 1196              		.cfi_offset 5, -8
+ 1197              		.cfi_offset 14, -4
+ 1198 0002 83B0     		sub	sp, sp, #12
+ 1199              	.LCFI40:
+ARM GAS  /tmp/ccZeExFM.s 			page 32
+
+
+ 1200              		.cfi_def_cfa_offset 24
+ 1201 0004 0446     		mov	r4, r0
+ 1202 0006 0D46     		mov	r5, r1
+ 515:../../Drivers/BSP/Components/lan8742/lan8742.c ****   uint32_t readval = 0;
+ 1203              		.loc 1 515 3 is_stmt 1 view .LVU329
+ 1204              		.loc 1 515 12 is_stmt 0 view .LVU330
+ 1205 0008 0023     		movs	r3, #0
+ 1206 000a 0193     		str	r3, [sp, #4]
+ 516:../../Drivers/BSP/Components/lan8742/lan8742.c ****   int32_t status = LAN8742_STATUS_OK;
+ 1207              		.loc 1 516 3 is_stmt 1 view .LVU331
+ 1208              	.LVL94:
+ 517:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 518:../../Drivers/BSP/Components/lan8742/lan8742.c ****   if(pObj->IO.ReadReg(pObj->DevAddr, LAN8742_IMR, &readval) >= 0)
+ 1209              		.loc 1 518 3 view .LVU332
+ 1210              		.loc 1 518 14 is_stmt 0 view .LVU333
+ 1211 000c 4369     		ldr	r3, [r0, #20]
+ 1212              		.loc 1 518 6 view .LVU334
+ 1213 000e 01AA     		add	r2, sp, #4
+ 1214 0010 1E21     		movs	r1, #30
+ 1215              	.LVL95:
+ 1216              		.loc 1 518 6 view .LVU335
+ 1217 0012 0068     		ldr	r0, [r0]
+ 1218              	.LVL96:
+ 1219              		.loc 1 518 6 view .LVU336
+ 1220 0014 9847     		blx	r3
+ 1221              	.LVL97:
+ 1222              		.loc 1 518 5 view .LVU337
+ 1223 0016 0028     		cmp	r0, #0
+ 1224 0018 0CDB     		blt	.L87
+ 519:../../Drivers/BSP/Components/lan8742/lan8742.c ****   {
+ 520:../../Drivers/BSP/Components/lan8742/lan8742.c ****     readval &= ~Interrupt;
+ 1225              		.loc 1 520 5 is_stmt 1 view .LVU338
+ 1226              		.loc 1 520 13 is_stmt 0 view .LVU339
+ 1227 001a 019A     		ldr	r2, [sp, #4]
+ 1228 001c 22EA0502 		bic	r2, r2, r5
+ 1229 0020 0192     		str	r2, [sp, #4]
+ 521:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 522:../../Drivers/BSP/Components/lan8742/lan8742.c ****     /* Apply configuration */
+ 523:../../Drivers/BSP/Components/lan8742/lan8742.c ****     if(pObj->IO.WriteReg(pObj->DevAddr, LAN8742_IMR, readval) < 0)
+ 1230              		.loc 1 523 5 is_stmt 1 view .LVU340
+ 1231              		.loc 1 523 16 is_stmt 0 view .LVU341
+ 1232 0022 2369     		ldr	r3, [r4, #16]
+ 1233              		.loc 1 523 8 view .LVU342
+ 1234 0024 1E21     		movs	r1, #30
+ 1235 0026 2068     		ldr	r0, [r4]
+ 1236 0028 9847     		blx	r3
+ 1237              	.LVL98:
+ 1238              		.loc 1 523 7 view .LVU343
+ 1239 002a 0028     		cmp	r0, #0
+ 1240 002c 05DB     		blt	.L88
+ 516:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 1241              		.loc 1 516 11 view .LVU344
+ 1242 002e 0020     		movs	r0, #0
+ 1243              	.LVL99:
+ 1244              	.L85:
+ 524:../../Drivers/BSP/Components/lan8742/lan8742.c ****     {
+ 525:../../Drivers/BSP/Components/lan8742/lan8742.c ****       status = LAN8742_STATUS_WRITE_ERROR;
+ARM GAS  /tmp/ccZeExFM.s 			page 33
+
+
+ 526:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 527:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 528:../../Drivers/BSP/Components/lan8742/lan8742.c ****   else
+ 529:../../Drivers/BSP/Components/lan8742/lan8742.c ****   {
+ 530:../../Drivers/BSP/Components/lan8742/lan8742.c ****     status = LAN8742_STATUS_READ_ERROR;
+ 531:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 532:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 533:../../Drivers/BSP/Components/lan8742/lan8742.c ****   return status;
+ 534:../../Drivers/BSP/Components/lan8742/lan8742.c **** }
+ 1245              		.loc 1 534 1 view .LVU345
+ 1246 0030 03B0     		add	sp, sp, #12
+ 1247              	.LCFI41:
+ 1248              		.cfi_remember_state
+ 1249              		.cfi_def_cfa_offset 12
+ 1250              		@ sp needed
+ 1251 0032 30BD     		pop	{r4, r5, pc}
+ 1252              	.LVL100:
+ 1253              	.L87:
+ 1254              	.LCFI42:
+ 1255              		.cfi_restore_state
+ 530:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 1256              		.loc 1 530 12 view .LVU346
+ 1257 0034 6FF00400 		mvn	r0, #4
+ 1258 0038 FAE7     		b	.L85
+ 1259              	.L88:
+ 525:../../Drivers/BSP/Components/lan8742/lan8742.c ****     }
+ 1260              		.loc 1 525 14 view .LVU347
+ 1261 003a 6FF00300 		mvn	r0, #3
+ 1262              	.LVL101:
+ 533:../../Drivers/BSP/Components/lan8742/lan8742.c **** }
+ 1263              		.loc 1 533 3 is_stmt 1 view .LVU348
+ 533:../../Drivers/BSP/Components/lan8742/lan8742.c **** }
+ 1264              		.loc 1 533 10 is_stmt 0 view .LVU349
+ 1265 003e F7E7     		b	.L85
+ 1266              		.cfi_endproc
+ 1267              	.LFE11:
+ 1269              		.section	.text.LAN8742_ClearIT,"ax",%progbits
+ 1270              		.align	1
+ 1271              		.global	LAN8742_ClearIT
+ 1272              		.syntax unified
+ 1273              		.thumb
+ 1274              		.thumb_func
+ 1275              		.fpu fpv4-sp-d16
+ 1277              	LAN8742_ClearIT:
+ 1278              	.LVL102:
+ 1279              	.LFB12:
+ 535:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 536:../../Drivers/BSP/Components/lan8742/lan8742.c **** /**
+ 537:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @brief  Clear IT flag.
+ 538:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @param  pObj: Pointer to device object.
+ 539:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @param  Interrupt: IT flag to be cleared
+ 540:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         should be a value or a combination of the following:
+ 541:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_WOL_IT
+ 542:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_ENERGYON_IT
+ 543:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_AUTONEGO_COMPLETE_IT
+ 544:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_REMOTE_FAULT_IT
+ 545:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_LINK_DOWN_IT
+ARM GAS  /tmp/ccZeExFM.s 			page 34
+
+
+ 546:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_AUTONEGO_LP_ACK_IT
+ 547:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_PARALLEL_DETECTION_FAULT_IT
+ 548:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_AUTONEGO_PAGE_RECEIVED_IT
+ 549:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @retval LAN8742_STATUS_OK  if OK
+ 550:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_STATUS_READ_ERROR if cannot read register
+ 551:../../Drivers/BSP/Components/lan8742/lan8742.c ****   */
+ 552:../../Drivers/BSP/Components/lan8742/lan8742.c **** int32_t  LAN8742_ClearIT(lan8742_Object_t *pObj, uint32_t Interrupt)
+ 553:../../Drivers/BSP/Components/lan8742/lan8742.c **** {
+ 1280              		.loc 1 553 1 is_stmt 1 view -0
+ 1281              		.cfi_startproc
+ 1282              		@ args = 0, pretend = 0, frame = 8
+ 1283              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1284              		.loc 1 553 1 is_stmt 0 view .LVU351
+ 1285 0000 00B5     		push	{lr}
+ 1286              	.LCFI43:
+ 1287              		.cfi_def_cfa_offset 4
+ 1288              		.cfi_offset 14, -4
+ 1289 0002 83B0     		sub	sp, sp, #12
+ 1290              	.LCFI44:
+ 1291              		.cfi_def_cfa_offset 16
+ 554:../../Drivers/BSP/Components/lan8742/lan8742.c ****   uint32_t readval = 0;
+ 1292              		.loc 1 554 3 is_stmt 1 view .LVU352
+ 1293              		.loc 1 554 12 is_stmt 0 view .LVU353
+ 1294 0004 0023     		movs	r3, #0
+ 1295 0006 0193     		str	r3, [sp, #4]
+ 555:../../Drivers/BSP/Components/lan8742/lan8742.c ****   int32_t status = LAN8742_STATUS_OK;
+ 1296              		.loc 1 555 3 is_stmt 1 view .LVU354
+ 1297              	.LVL103:
+ 556:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 557:../../Drivers/BSP/Components/lan8742/lan8742.c ****   if(pObj->IO.ReadReg(pObj->DevAddr, LAN8742_ISFR, &readval) < 0)
+ 1298              		.loc 1 557 3 view .LVU355
+ 1299              		.loc 1 557 14 is_stmt 0 view .LVU356
+ 1300 0008 4369     		ldr	r3, [r0, #20]
+ 1301              		.loc 1 557 6 view .LVU357
+ 1302 000a 01AA     		add	r2, sp, #4
+ 1303 000c 1D21     		movs	r1, #29
+ 1304              	.LVL104:
+ 1305              		.loc 1 557 6 view .LVU358
+ 1306 000e 0068     		ldr	r0, [r0]
+ 1307              	.LVL105:
+ 1308              		.loc 1 557 6 view .LVU359
+ 1309 0010 9847     		blx	r3
+ 1310              	.LVL106:
+ 1311              		.loc 1 557 5 view .LVU360
+ 1312 0012 0028     		cmp	r0, #0
+ 1313 0014 03DB     		blt	.L92
+ 555:../../Drivers/BSP/Components/lan8742/lan8742.c ****   int32_t status = LAN8742_STATUS_OK;
+ 1314              		.loc 1 555 11 view .LVU361
+ 1315 0016 0020     		movs	r0, #0
+ 1316              	.LVL107:
+ 1317              	.L90:
+ 558:../../Drivers/BSP/Components/lan8742/lan8742.c ****   {
+ 559:../../Drivers/BSP/Components/lan8742/lan8742.c ****     status =  LAN8742_STATUS_READ_ERROR;
+ 560:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 561:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 562:../../Drivers/BSP/Components/lan8742/lan8742.c ****   return status;
+ 563:../../Drivers/BSP/Components/lan8742/lan8742.c **** }
+ARM GAS  /tmp/ccZeExFM.s 			page 35
+
+
+ 1318              		.loc 1 563 1 view .LVU362
+ 1319 0018 03B0     		add	sp, sp, #12
+ 1320              	.LCFI45:
+ 1321              		.cfi_remember_state
+ 1322              		.cfi_def_cfa_offset 4
+ 1323              		@ sp needed
+ 1324 001a 5DF804FB 		ldr	pc, [sp], #4
+ 1325              	.LVL108:
+ 1326              	.L92:
+ 1327              	.LCFI46:
+ 1328              		.cfi_restore_state
+ 559:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 1329              		.loc 1 559 12 view .LVU363
+ 1330 001e 6FF00400 		mvn	r0, #4
+ 1331              	.LVL109:
+ 562:../../Drivers/BSP/Components/lan8742/lan8742.c **** }
+ 1332              		.loc 1 562 3 is_stmt 1 view .LVU364
+ 562:../../Drivers/BSP/Components/lan8742/lan8742.c **** }
+ 1333              		.loc 1 562 10 is_stmt 0 view .LVU365
+ 1334 0022 F9E7     		b	.L90
+ 1335              		.cfi_endproc
+ 1336              	.LFE12:
+ 1338              		.section	.text.LAN8742_GetITStatus,"ax",%progbits
+ 1339              		.align	1
+ 1340              		.global	LAN8742_GetITStatus
+ 1341              		.syntax unified
+ 1342              		.thumb
+ 1343              		.thumb_func
+ 1344              		.fpu fpv4-sp-d16
+ 1346              	LAN8742_GetITStatus:
+ 1347              	.LVL110:
+ 1348              	.LFB13:
+ 564:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 565:../../Drivers/BSP/Components/lan8742/lan8742.c **** /**
+ 566:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @brief  Get IT Flag status.
+ 567:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @param  pObj: Pointer to device object.
+ 568:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @param  Interrupt: IT Flag to be checked,
+ 569:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         should be a value or a combination of the following:
+ 570:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_WOL_IT
+ 571:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_ENERGYON_IT
+ 572:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_AUTONEGO_COMPLETE_IT
+ 573:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_REMOTE_FAULT_IT
+ 574:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_LINK_DOWN_IT
+ 575:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_AUTONEGO_LP_ACK_IT
+ 576:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_PARALLEL_DETECTION_FAULT_IT
+ 577:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_AUTONEGO_PAGE_RECEIVED_IT
+ 578:../../Drivers/BSP/Components/lan8742/lan8742.c ****   * @retval 1 IT flag is SET
+ 579:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         0 IT flag is RESET
+ 580:../../Drivers/BSP/Components/lan8742/lan8742.c ****   *         LAN8742_STATUS_READ_ERROR if cannot read register
+ 581:../../Drivers/BSP/Components/lan8742/lan8742.c ****   */
+ 582:../../Drivers/BSP/Components/lan8742/lan8742.c **** int32_t LAN8742_GetITStatus(lan8742_Object_t *pObj, uint32_t Interrupt)
+ 583:../../Drivers/BSP/Components/lan8742/lan8742.c **** {
+ 1349              		.loc 1 583 1 is_stmt 1 view -0
+ 1350              		.cfi_startproc
+ 1351              		@ args = 0, pretend = 0, frame = 8
+ 1352              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1353              		.loc 1 583 1 is_stmt 0 view .LVU367
+ARM GAS  /tmp/ccZeExFM.s 			page 36
+
+
+ 1354 0000 10B5     		push	{r4, lr}
+ 1355              	.LCFI47:
+ 1356              		.cfi_def_cfa_offset 8
+ 1357              		.cfi_offset 4, -8
+ 1358              		.cfi_offset 14, -4
+ 1359 0002 82B0     		sub	sp, sp, #8
+ 1360              	.LCFI48:
+ 1361              		.cfi_def_cfa_offset 16
+ 1362 0004 0C46     		mov	r4, r1
+ 584:../../Drivers/BSP/Components/lan8742/lan8742.c ****   uint32_t readval = 0;
+ 1363              		.loc 1 584 3 is_stmt 1 view .LVU368
+ 1364              		.loc 1 584 12 is_stmt 0 view .LVU369
+ 1365 0006 0023     		movs	r3, #0
+ 1366 0008 0193     		str	r3, [sp, #4]
+ 585:../../Drivers/BSP/Components/lan8742/lan8742.c ****   int32_t status = 0;
+ 1367              		.loc 1 585 3 is_stmt 1 view .LVU370
+ 1368              	.LVL111:
+ 586:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 587:../../Drivers/BSP/Components/lan8742/lan8742.c ****   if(pObj->IO.ReadReg(pObj->DevAddr, LAN8742_ISFR, &readval) >= 0)
+ 1369              		.loc 1 587 3 view .LVU371
+ 1370              		.loc 1 587 14 is_stmt 0 view .LVU372
+ 1371 000a 4369     		ldr	r3, [r0, #20]
+ 1372              		.loc 1 587 6 view .LVU373
+ 1373 000c 01AA     		add	r2, sp, #4
+ 1374 000e 1D21     		movs	r1, #29
+ 1375              	.LVL112:
+ 1376              		.loc 1 587 6 view .LVU374
+ 1377 0010 0068     		ldr	r0, [r0]
+ 1378              	.LVL113:
+ 1379              		.loc 1 587 6 view .LVU375
+ 1380 0012 9847     		blx	r3
+ 1381              	.LVL114:
+ 1382              		.loc 1 587 5 view .LVU376
+ 1383 0014 0028     		cmp	r0, #0
+ 1384 0016 07DB     		blt	.L96
+ 588:../../Drivers/BSP/Components/lan8742/lan8742.c ****   {
+ 589:../../Drivers/BSP/Components/lan8742/lan8742.c ****     status = ((readval & Interrupt) == Interrupt);
+ 1385              		.loc 1 589 5 is_stmt 1 view .LVU377
+ 1386              		.loc 1 589 37 is_stmt 0 view .LVU378
+ 1387 0018 019B     		ldr	r3, [sp, #4]
+ 1388 001a 34EA0303 		bics	r3, r4, r3
+ 1389 001e 0CBF     		ite	eq
+ 1390 0020 0120     		moveq	r0, #1
+ 1391 0022 0020     		movne	r0, #0
+ 1392              	.LVL115:
+ 1393              	.L94:
+ 590:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 591:../../Drivers/BSP/Components/lan8742/lan8742.c ****   else
+ 592:../../Drivers/BSP/Components/lan8742/lan8742.c ****   {
+ 593:../../Drivers/BSP/Components/lan8742/lan8742.c ****     status = LAN8742_STATUS_READ_ERROR;
+ 594:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 595:../../Drivers/BSP/Components/lan8742/lan8742.c **** 
+ 596:../../Drivers/BSP/Components/lan8742/lan8742.c ****   return status;
+ 597:../../Drivers/BSP/Components/lan8742/lan8742.c **** }
+ 1394              		.loc 1 597 1 view .LVU379
+ 1395 0024 02B0     		add	sp, sp, #8
+ 1396              	.LCFI49:
+ARM GAS  /tmp/ccZeExFM.s 			page 37
+
+
+ 1397              		.cfi_remember_state
+ 1398              		.cfi_def_cfa_offset 8
+ 1399              		@ sp needed
+ 1400 0026 10BD     		pop	{r4, pc}
+ 1401              	.LVL116:
+ 1402              	.L96:
+ 1403              	.LCFI50:
+ 1404              		.cfi_restore_state
+ 593:../../Drivers/BSP/Components/lan8742/lan8742.c ****   }
+ 1405              		.loc 1 593 12 view .LVU380
+ 1406 0028 6FF00400 		mvn	r0, #4
+ 1407              	.LVL117:
+ 596:../../Drivers/BSP/Components/lan8742/lan8742.c **** }
+ 1408              		.loc 1 596 3 is_stmt 1 view .LVU381
+ 596:../../Drivers/BSP/Components/lan8742/lan8742.c **** }
+ 1409              		.loc 1 596 10 is_stmt 0 view .LVU382
+ 1410 002c FAE7     		b	.L94
+ 1411              		.cfi_endproc
+ 1412              	.LFE13:
+ 1414              		.text
+ 1415              	.Letext0:
+ 1416              		.file 2 "/usr/lib/gcc/arm-none-eabi/10.3.1/include/stdint.h"
+ 1417              		.file 3 "../../Drivers/BSP/Components/lan8742/lan8742.h"
+ARM GAS  /tmp/ccZeExFM.s 			page 38
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 lan8742.c
+     /tmp/ccZeExFM.s:18     .text.LAN8742_RegisterBusIO:0000000000000000 $t
+     /tmp/ccZeExFM.s:26     .text.LAN8742_RegisterBusIO:0000000000000000 LAN8742_RegisterBusIO
+     /tmp/ccZeExFM.s:113    .text.LAN8742_Init:0000000000000000 $t
+     /tmp/ccZeExFM.s:120    .text.LAN8742_Init:0000000000000000 LAN8742_Init
+     /tmp/ccZeExFM.s:254    .text.LAN8742_DeInit:0000000000000000 $t
+     /tmp/ccZeExFM.s:261    .text.LAN8742_DeInit:0000000000000000 LAN8742_DeInit
+     /tmp/ccZeExFM.s:324    .text.LAN8742_DisablePowerDownMode:0000000000000000 $t
+     /tmp/ccZeExFM.s:331    .text.LAN8742_DisablePowerDownMode:0000000000000000 LAN8742_DisablePowerDownMode
+     /tmp/ccZeExFM.s:412    .text.LAN8742_EnablePowerDownMode:0000000000000000 $t
+     /tmp/ccZeExFM.s:419    .text.LAN8742_EnablePowerDownMode:0000000000000000 LAN8742_EnablePowerDownMode
+     /tmp/ccZeExFM.s:500    .text.LAN8742_StartAutoNego:0000000000000000 $t
+     /tmp/ccZeExFM.s:507    .text.LAN8742_StartAutoNego:0000000000000000 LAN8742_StartAutoNego
+     /tmp/ccZeExFM.s:588    .text.LAN8742_GetLinkState:0000000000000000 $t
+     /tmp/ccZeExFM.s:595    .text.LAN8742_GetLinkState:0000000000000000 LAN8742_GetLinkState
+     /tmp/ccZeExFM.s:780    .text.LAN8742_SetLinkState:0000000000000000 $t
+     /tmp/ccZeExFM.s:787    .text.LAN8742_SetLinkState:0000000000000000 LAN8742_SetLinkState
+     /tmp/ccZeExFM.s:908    .text.LAN8742_EnableLoopbackMode:0000000000000000 $t
+     /tmp/ccZeExFM.s:915    .text.LAN8742_EnableLoopbackMode:0000000000000000 LAN8742_EnableLoopbackMode
+     /tmp/ccZeExFM.s:996    .text.LAN8742_DisableLoopbackMode:0000000000000000 $t
+     /tmp/ccZeExFM.s:1003   .text.LAN8742_DisableLoopbackMode:0000000000000000 LAN8742_DisableLoopbackMode
+     /tmp/ccZeExFM.s:1084   .text.LAN8742_EnableIT:0000000000000000 $t
+     /tmp/ccZeExFM.s:1091   .text.LAN8742_EnableIT:0000000000000000 LAN8742_EnableIT
+     /tmp/ccZeExFM.s:1177   .text.LAN8742_DisableIT:0000000000000000 $t
+     /tmp/ccZeExFM.s:1184   .text.LAN8742_DisableIT:0000000000000000 LAN8742_DisableIT
+     /tmp/ccZeExFM.s:1270   .text.LAN8742_ClearIT:0000000000000000 $t
+     /tmp/ccZeExFM.s:1277   .text.LAN8742_ClearIT:0000000000000000 LAN8742_ClearIT
+     /tmp/ccZeExFM.s:1339   .text.LAN8742_GetITStatus:0000000000000000 $t
+     /tmp/ccZeExFM.s:1346   .text.LAN8742_GetITStatus:0000000000000000 LAN8742_GetITStatus
+
+NO UNDEFINED SYMBOLS
